@@ -1,0 +1,49 @@
+{
+  "name": "Multi-Actor Apify Dataset Merge, PII Redact & Excel (.xlsx) Export",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-start",
+      "name": "Manual or Upstream Webhook Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~dataset-etl-cleaner-api/runs",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
+            { "name": "waitForFinish", "value": "120" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"convert_export\",\n  \"datasetIds\": [\"REPLACE_WITH_DATASET_ID_1\", \"REPLACE_WITH_DATASET_ID_2\"],\n  \"dedupeFields\": [\"url\"],\n  \"dedupeStrategy\": \"url_normalized\",\n  \"flattenNested\": true,\n  \"redactPii\": true,\n  \"exportFormats\": [\"xlsx\", \"csv\", \"jsonl\"]\n}"
+      },
+      "id": "apify-etl",
+      "name": "Merge, Dedupe, Redact PII & Export XLSX",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const kvsId = $json.data.defaultKeyValueStoreId;\nreturn [{ json: {\n  runStatus: $json.data.status,\n  xlsxDownloadUrl: `https://api.apify.com/v2/key-value-stores/${kvsId}/records/EXPORT_DATA.xlsx`,\n  csvDownloadUrl: `https://api.apify.com/v2/key-value-stores/${kvsId}/records/EXPORT_DATA.csv`,\n  qualityReportUrl: `https://api.apify.com/v2/key-value-stores/${kvsId}/records/DATA_QUALITY_REPORT`\n}}];"
+      },
+      "id": "build-links",
+      "name": "Build Downloadable XLSX & Report URLs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 300]
+    }
+  ],
+  "connections": {
+    "Manual or Upstream Webhook Trigger": { "main": [[{ "node": "Merge, Dedupe, Redact PII & Export XLSX", "type": "main", "index": 0 }]] },
+    "Merge, Dedupe, Redact PII & Export XLSX": { "main": [[{ "node": "Build Downloadable XLSX & Report URLs", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

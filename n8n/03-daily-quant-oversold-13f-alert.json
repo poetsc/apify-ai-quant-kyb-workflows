@@ -1,0 +1,66 @@
+{
+  "name": "Daily Market-Close Quant Screener & SEC 13F Hedge Fund Alert",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "cronExpression", "expression": "15 21 * * 1-5" }]
+        }
+      },
+      "id": "cron-close",
+      "name": "US Market Close (Mon-Fri 21:15 UTC)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~sec-13f-tradingview-quant-api/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"tradingview_screener\",\n  \"market\": \"america\",\n  \"strategyPreset\": \"oversold_rsi\",\n  \"includeOtc\": false,\n  \"stateStoreName\": \"n8n-daily-oversold-nyse\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 25\n}"
+      },
+      "id": "apify-tv-oversold",
+      "name": "Scan New Oversold NYSE/NASDAQ Stocks",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~sec-13f-tradingview-quant-api/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"sec_13f_holdings\",\n  \"fundManagers\": [\"berkshire\", \"pershing_square\", \"scion\", \"bridgewater\"],\n  \"comparePriorQuarter\": true,\n  \"includeExitedPositions\": true,\n  \"stateStoreName\": \"n8n-sec-13f-alerts\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 40\n}"
+      },
+      "id": "apify-13f",
+      "name": "Check New SEC 13F Buys & Exits",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 400]
+    }
+  ],
+  "connections": {
+    "US Market Close (Mon-Fri 21:15 UTC)": {
+      "main": [[
+        { "node": "Scan New Oversold NYSE/NASDAQ Stocks", "type": "main", "index": 0 },
+        { "node": "Check New SEC 13F Buys & Exits", "type": "main", "index": 0 }
+      ]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
