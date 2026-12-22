@@ -1,5 +1,9 @@
 # Tennis input examples
 
+The [first-run example](../tennis-history-20-singles/input.json) uses October 1, 2026. All 20 results in the saved sample have scores, winners and closing prices. One score is partial due to retirement. In the Apify form select Match results for yesterday or Upcoming schedule for today. Leave both dates empty for those rolling tasks.
+
+When a recent archive day is missing, basic singles requests can use the same date on the board. The board's local date may differ from UTC. Set `fillEmptyDays=false` for archive-only data. Use `oddsFilter=closing` when an estimated or untimed price is unsuitable.
+
 Open [Tennis results](https://apify.com/poetsc/tennis-results?utm_source=github&utm_medium=example&utm_campaign=match_board) and paste one input in the JSON editor. Set the run budget to $0.05. The examples cap the dataset at 20 rows ($0.04 plus startup).
 
 - [Doubles](doubles.json) requests published doubles results.

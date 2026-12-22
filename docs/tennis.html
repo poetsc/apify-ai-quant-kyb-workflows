@@ -8,9 +8,9 @@ nav,footer,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-cont
 
 select{font:inherit;padding:8px;border:1px solid #9fb8b1;border-radius:5px}main label{display:block;margin:14px 0}#summary{font:normal 27px/1.35 Georgia,serif}details{margin:12px 0;overflow-wrap:anywhere}#gaps{max-height:140px;overflow:auto}summary{cursor:pointer}</style>
 <nav><strong>POETSC / TENNIS ARCHIVE</strong><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/tree/main/examples/tennis-board">CSV, doubles and schedule examples ↗</a></nav>
-<header><h1>Which matches have closing odds?</h1><p>Check historical singles before running an export. This snapshot was taken December 22, 2026. Coverage is partial and the Actor is under maintenance.</p></header>
+<header><h1>Which matches have closing odds?</h1><p>Check historical singles before running an export. This snapshot was taken December 22, 2026. Prices vary by tournament. Recent daily results can use a separate board when the archive is late. This preview only covers the dated archive and sampled comparisons.</p><p><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/examples/tennis-board/sample.csv">View the 20-match CSV sample ↗</a> · <a href="https://apify.com/poetsc/tennis-results?utm_source=github_pages&amp;utm_medium=coverage&amp;utm_campaign=tennis_v24">Open Tennis Results in Apify ↗</a></p></header>
 <main><div><h2>1. Choose your sample</h2>
-<div class="controls"><label>From <input id="start" type="date" value="2026-09-24" min="2021-01-01" max="2026-12-21"></label><label>Through <input id="end" type="date" value="2026-09-24" min="2021-01-01" max="2026-12-21"></label></div>
+<div class="controls"><label>From <input id="start" type="date" value="2026-10-01" min="2021-01-01" max="2026-12-21"></label><label>Through <input id="end" type="date" value="2026-10-01" min="2021-01-01" max="2026-12-21"></label></div>
 <label>Singles <select id="tour"><option value="both">ATP + WTA</option><option value="atp-single">ATP</option><option value="wta-single">WTA</option></select></label>
 <label>Price filter <select id="prices"><option value="closing">Closing pair</option><option value="any">Any price pair (archive by default)</option><option value="all">All matches</option></select></label>
 <label><input id="verify" type="checkbox"> Require agreement on winner and set games (up to 7 days)</label>
@@ -21,7 +21,7 @@ select{font:inherit;padding:8px;border:1px solid #9fb8b1;border-radius:5px}main 
 <aside><h2>2. Preview your export</h2><label>Row limit <input id="limit" type="number" min="1" max="5000" value="20"></label>
 <output id="cost"></output><p>Estimated from the snapshot at $0.002 per match plus $0.00005 per start. Set a $0.05 budget in Apify for a 20-row trial. Long ranges can require more memory.</p>
 <textarea id="json" rows="11" readonly aria-label="Actor input"></textarea>
-<div class="controls"><button id="copy">Copy JSON</button><a class="launch" href="https://apify.com/poetsc/tennis-results?utm_source=github_pages&amp;utm_medium=coverage&amp;utm_campaign=tennis_v23">Open in Apify ↗</a></div><span id="msg" role="status"></span></aside></main>
+<div class="controls"><button id="copy">Copy JSON</button><a class="launch" href="https://apify.com/poetsc/tennis-results?utm_source=github_pages&amp;utm_medium=coverage&amp;utm_campaign=tennis_v24">Open in Apify ↗</a></div><span id="msg" role="status"></span></aside></main>
 <section><h2>Can a missing quote be recovered?</h2><p>In the 30-day comparison, 4,794 matches had an opening or closing pair. Board matching added 520 previously unpriced matches. Another 397 had matching players, winner and set games under an annual Futures label with no verified venue. Including those raised the total to 5,711. The closing count stayed at 3,839.</p><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/n8n/13-itf-odds.json">Get the venue-labelled ITF workflow ↗</a></section><section><h2>How much does a second check exclude?</h2><p>Between September 7 and October 6, 2026 the archive held 8,366 singles results. Of 5,883 unique same-day player pairs matched by surname and first initial across feeds, all had the same winner and 8 differed on set games. The stricter filter also checks tournament names and skips ambiguous and incomplete scores. It retained 3,307 matches, including 1,985 with closing pairs.</p>
 <p>Agreement covers results only. It cannot establish the accuracy of odds or tiebreak points. The feeds may share upstream sources. Opening and closing pairs here exclude board quotes. The public <a href="https://www.tennisexplorer.net/">match board</a> has separate usage terms.</p>
 <a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/examples/tennis-board/audit.json">Inspect daily comparison counts ↗</a></section>
@@ -41,7 +41,7 @@ function update(){
  const supplementOdds=extra.checked,includeFuturesQuotes=itf.checked;
  const ok=(!supplementOdds||b-a<7*86400000)&&a<=b&&startDate>='2021-01-01'&&endDate<='2026-12-21'&&el('start').validity.valid&&el('end').validity.valid&&Number.isInteger(maxMatches)&&maxMatches>=1&&maxMatches<=5000&&(!requireAgreement||b-a<7*86400000);
  el('copy').disabled=!ok;
- el('json').value=ok?JSON.stringify({startDate,endDate,tours,oddsFilter,maxMatches,requireAgreement,supplementOdds,includeFuturesQuotes},null,2):'';
+ el('json').value=ok?JSON.stringify({startDate,endDate,tours,oddsFilter,maxMatches,requireAgreement,supplementOdds,includeFuturesQuotes,fillEmptyDays:false},null,2):'';
  for(const id of ['gaps','cost','summary','missing','msg'])el(id).textContent='';
  if(!ok){el('msg').textContent='Check the dates and row limit (1–5000). Board checks allow seven days per run.';return}
  let count=0,closing=0,priced=0,eligible=0,upper=false;

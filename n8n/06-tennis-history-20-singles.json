@@ -37,7 +37,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"startDate\": \"2026-09-24\",\n  \"maxMatches\": 20,\n  \"includeMatchDetails\": true\n}",
+        "jsonBody": "{\n  \"startDate\": \"2026-10-01\",\n  \"maxMatches\": 20\n}",
         "options": {
           "timeout": 215000
         }
