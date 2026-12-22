@@ -1,0 +1,8 @@
+{
+  "stripe.com": "greenhouse:stripe",
+  "openai.com": "ashby:openai",
+  "anthropic.com": "greenhouse:anthropic",
+  "linear.app": "ashby:linear",
+  "vercel.com": "greenhouse:vercel",
+  "palantir.com": "lever:palantir"
+}

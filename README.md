@@ -29,6 +29,23 @@ Import a JSON file from [n8n](n8n). Choose an HTTP Header Auth credential for ea
 
 [Agent configuration](mcp/claude-desktop-config.json) · [Prompts](mcp/agent-prompts.md) · [Python scripts](scripts/python) · [Node example](scripts/node)
 
+## Work with downloaded JSON
+
+The [offline helper](scripts/python/export_tools.py) reads an exported JSON array in Python 3.9 or later. It makes no network requests and incurs no Actor charges. Review generated inputs before using them.
+
+- Edit the [40-board watchlist](examples/ats-5-boards-20-jobs/editable-watchlist.json) or pass hiring companies from the YC export through the domain-to-board map. Only explicit mappings go into the ATS input. Unmapped companies stay separate. Recheck mappings before scheduling.
+- Compare current and previous exports of one feed at a time. Use the same filters for both files. The script compares observed records using the source key. It cannot infer deletions, link corrections published under a new ID, or establish that two procurement portals refer to the same contract.
+- Compare review samples for seven days before and after a release. Supply the actual release date. The timestamp can be a review update date. The output includes IDs, sample sizes, one-star tags and known unanswered reviews. Unknown reply status stays separate.
+- For weekly research, export newly indexed open-access papers. Use the PDF helper to prepare a page extraction input with a 20-page cap. Review links and access rights first. News diagnostics report publisher resolution among delivered headlines with decoding enabled.
+
+```sh
+python3 scripts/python/export_tools.py boards yc.json --map examples/ats-5-boards-20-jobs/verified-boards.json
+python3 scripts/python/export_tools.py changes current.json --previous previous.json
+python3 scripts/python/export_tools.py reviews reviews.json --release 2026-12-15
+python3 scripts/python/export_tools.py pdf papers.json
+python3 scripts/python/export_tools.py news headlines.json
+```
+
 ## What the samples show
 
 The December 22, 2026 jobs run returned 20 postings across five companies, two with salary minima. The public sample contains selected fields. A second local benchmark requested 50 jobs from 14 AI boards and returned all 14. Across 40 boards, 39 supplied jobs, one had no postings and one reached its page limit. An incomplete scan cannot close a posting. Closure requires two complete scans without its ID. Check the RUN_REPORT record for board coverage.
