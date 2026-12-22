@@ -9,7 +9,7 @@ Run a small example from the command line or import a workflow into n8n. The two
 
 ## Build a hiring alert
 
-[Choose employers and estimate cost](https://poetsc.github.io/apify-ai-quant-kyb-workflows/) · [Import the daily watch](n8n/07-hiring-changes-only.json) · [Open the Actor](https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github&utm_medium=readme&utm_campaign=changes_only)
+[See the hiring snapshot for OpenAI, Anthropic, Vercel, Linear and Palantir](https://poetsc.github.io/apify-ai-quant-kyb-workflows/hiring-snapshot.html) · [Choose employers and estimate cost](https://poetsc.github.io/apify-ai-quant-kyb-workflows/) · [Import the daily watch](n8n/07-hiring-changes-only.json) · [Open the Actor](https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github&utm_medium=readme&utm_campaign=changes_only)
 
 Import 07, set Header Auth, and use the manual trigger once. Verify the initial count in RUN_REPORT. A successful baseline returns an empty dataset and incurs only the Actor start fee. Keep the state store and filters the same. Connect the HTTP response to your destination, confirm your n8n timezone and enable the schedule when ready. It runs at 09:00. The example limits each invocation to $0.05 and 20 rows. A salary or title edit is a change. A job must be missing from two complete scans before it is marked closed. An initially tracked role may have only identifying fields in its closure notice.
 
@@ -19,10 +19,11 @@ Provide an Apify API token in the local environment as APIFY_TOKEN. The [sample 
 
 ```sh
 python3 scripts/python/run_sample.py jobs
+python3 scripts/python/run_sample.py jobs --store five-company-watch --changes-only
 python3 scripts/python/run_sample.py tennis
 ```
 
-To store a baseline and resume, add `--store my-hiring-watch` or `--store my-tennis-archive` on the first and subsequent runs. Serialize runs for a given store. A capped run can leave more results for the next run. Once all matches have been delivered, an unchanged repeat returns zero rows. Startup fees can still apply.
+With `--changes-only`, the first complete run returns zero records. Repeat the same command to receive changes. For a full initial export, omit that switch. To store a baseline and resume, add `--store my-hiring-watch` or `--store my-tennis-archive` on the first and subsequent runs. Serialize runs for a given store. A capped run can leave more results for the next run. Once all matches have been delivered, an unchanged repeat returns zero rows. Startup fees can still apply.
 
 ## n8n
 
@@ -56,7 +57,7 @@ python3 scripts/python/export_tools.py news headlines.json
 
 The December 22, 2026 jobs run returned 20 postings across five companies, two with salary minima. The public sample contains selected fields. A second local benchmark requested 50 jobs from 14 AI boards and returned all 14. Across 40 boards, 39 supplied jobs, one had no postings and one reached its page limit. An incomplete scan cannot close a posting. Closure requires two complete scans without its ID. Check the RUN_REPORT record for board coverage.
 
-**Tennis is in partial service during a data source migration.** The fixed date of September 24, 2026 produced a sample of 20 singles results with scores. Ten had paired closing prices. Schedules, doubles, legacy IDs, live scores and seasons outside 2021–2026 are unavailable. The archive contains gaps. UTC dates in the coverage file with no rows may indicate missing data or no matches. Scores with unclear orientation are left empty. The coverage checks compare the importer with the source file. They cannot measure whether every tournament was covered.
+**Tennis is in partial service during a data source migration.** The fixed date of September 24, 2026 produced a sample of 20 singles results with scores. Ten had paired closing prices. Doubles and schedules use a separate on-demand board. See [inputs for doubles, schedules and missing archive days](examples/tennis-board). Board quotes have no verified closing time. The workflow does not promise legacy IDs or continuous live updates. The archive contains gaps. UTC dates in the coverage file with no rows may indicate missing data or no matches. Scores with unclear orientation are left empty. The coverage checks compare the importer with the source file. They cannot measure whether every tournament was covered.
 
 ## License and attribution
 

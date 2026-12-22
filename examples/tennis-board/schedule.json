@@ -1,0 +1,10 @@
+{
+  "mode": "schedule",
+  "tours": [
+    "atp-single",
+    "wta-single",
+    "atp-double",
+    "wta-double"
+  ],
+  "maxMatches": 20
+}

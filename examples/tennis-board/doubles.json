@@ -1,0 +1,8 @@
+{
+  "startDate": "2026-09-24",
+  "tours": [
+    "atp-double",
+    "wta-double"
+  ],
+  "maxMatches": 20
+}
