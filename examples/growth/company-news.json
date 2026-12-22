@@ -1,0 +1,11 @@
+{
+  "queries": [
+    "OpenAI",
+    "Anthropic"
+  ],
+  "decodeUrls": false,
+  "extractFullText": false,
+  "balanceQueries": true,
+  "uniqueHeadlines": true,
+  "maxItems": 20
+}

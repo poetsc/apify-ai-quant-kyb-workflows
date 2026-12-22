@@ -15,7 +15,9 @@
       "previouslyUnpriced": 119,
       "confirmed": 1102,
       "confirmedClosing": 863,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 397,
+      "expandedNewPrices": 516
     },
     "wta-single": {
       "days": 30,
@@ -28,11 +30,13 @@
       "winnerAgreed": 2329,
       "setsCompared": 2329,
       "setsAgreed": 2326,
-      "extraQuotes": 679,
-      "previouslyUnpriced": 374,
-      "confirmed": 2136,
-      "confirmedClosing": 1120,
-      "conflict": 2
+      "extraQuotes": 706,
+      "previouslyUnpriced": 401,
+      "confirmed": 2205,
+      "confirmedClosing": 1122,
+      "conflict": 3,
+      "withoutVenue": 0,
+      "expandedNewPrices": 401
     }
   },
   "rows": [
@@ -53,7 +57,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 47,
       "confirmedClosing": 46,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 48,
+      "expandedNewPrices": 49
     },
     {
       "date": "2026-09-07",
@@ -72,7 +78,9 @@
       "previouslyUnpriced": 36,
       "confirmed": 105,
       "confirmedClosing": 17,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 36
     },
     {
       "date": "2026-09-08",
@@ -91,7 +99,9 @@
       "previouslyUnpriced": 2,
       "confirmed": 43,
       "confirmedClosing": 40,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 25,
+      "expandedNewPrices": 27
     },
     {
       "date": "2026-09-08",
@@ -110,7 +120,9 @@
       "previouslyUnpriced": 23,
       "confirmed": 91,
       "confirmedClosing": 60,
-      "conflict": 1
+      "conflict": 1,
+      "withoutVenue": 0,
+      "expandedNewPrices": 23
     },
     {
       "date": "2026-09-09",
@@ -129,7 +141,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 19,
       "confirmedClosing": 18,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 6,
+      "expandedNewPrices": 7
     },
     {
       "date": "2026-09-09",
@@ -148,7 +162,9 @@
       "previouslyUnpriced": 5,
       "confirmed": 98,
       "confirmedClosing": 92,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 5
     },
     {
       "date": "2026-09-10",
@@ -167,7 +183,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 17,
       "confirmedClosing": 16,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 6,
+      "expandedNewPrices": 7
     },
     {
       "date": "2026-09-10",
@@ -186,7 +204,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 62,
       "confirmedClosing": 61,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-09-11",
@@ -205,7 +225,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 19,
       "confirmedClosing": 18,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 2,
+      "expandedNewPrices": 2
     },
     {
       "date": "2026-09-11",
@@ -224,7 +246,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 31,
       "confirmedClosing": 30,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-09-12",
@@ -243,7 +267,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 9,
       "confirmedClosing": 9,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 2,
+      "expandedNewPrices": 2
     },
     {
       "date": "2026-09-12",
@@ -262,7 +288,9 @@
       "previouslyUnpriced": 4,
       "confirmed": 29,
       "confirmedClosing": 25,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 4
     },
     {
       "date": "2026-09-13",
@@ -281,7 +309,9 @@
       "previouslyUnpriced": 13,
       "confirmed": 56,
       "confirmedClosing": 43,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 11,
+      "expandedNewPrices": 24
     },
     {
       "date": "2026-09-13",
@@ -300,7 +330,9 @@
       "previouslyUnpriced": 29,
       "confirmed": 80,
       "confirmedClosing": 27,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 29
     },
     {
       "date": "2026-09-14",
@@ -319,7 +351,9 @@
       "previouslyUnpriced": 23,
       "confirmed": 49,
       "confirmedClosing": 0,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 23
     },
     {
       "date": "2026-09-14",
@@ -338,7 +372,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 75,
       "confirmedClosing": 0,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-09-15",
@@ -357,7 +393,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 30,
       "confirmedClosing": 0,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 2,
+      "expandedNewPrices": 3
     },
     {
       "date": "2026-09-15",
@@ -376,7 +414,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 79,
       "confirmedClosing": 0,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-09-16",
@@ -395,7 +435,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 19,
       "confirmedClosing": 0,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 1,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-09-16",
@@ -414,7 +456,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 85,
       "confirmedClosing": 0,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-09-17",
@@ -433,7 +477,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 18,
       "confirmedClosing": 0,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 2,
+      "expandedNewPrices": 2
     },
     {
       "date": "2026-09-17",
@@ -452,7 +498,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 52,
       "confirmedClosing": 0,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 0
     },
     {
       "date": "2026-09-18",
@@ -471,7 +519,9 @@
       "previouslyUnpriced": 9,
       "confirmed": 33,
       "confirmedClosing": 2,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 4,
+      "expandedNewPrices": 13
     },
     {
       "date": "2026-09-18",
@@ -490,7 +540,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 32,
       "confirmedClosing": 0,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 0
     },
     {
       "date": "2026-09-19",
@@ -509,7 +561,9 @@
       "previouslyUnpriced": 15,
       "confirmed": 34,
       "confirmedClosing": 16,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 1,
+      "expandedNewPrices": 16
     },
     {
       "date": "2026-09-19",
@@ -528,7 +582,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 28,
       "confirmedClosing": 20,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-09-20",
@@ -547,7 +603,9 @@
       "previouslyUnpriced": 12,
       "confirmed": 50,
       "confirmedClosing": 38,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 18,
+      "expandedNewPrices": 30
     },
     {
       "date": "2026-09-20",
@@ -566,7 +624,9 @@
       "previouslyUnpriced": 29,
       "confirmed": 92,
       "confirmedClosing": 28,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 29
     },
     {
       "date": "2026-09-21",
@@ -585,7 +645,9 @@
       "previouslyUnpriced": 6,
       "confirmed": 39,
       "confirmedClosing": 33,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 36,
+      "expandedNewPrices": 42
     },
     {
       "date": "2026-09-21",
@@ -604,7 +666,9 @@
       "previouslyUnpriced": 21,
       "confirmed": 85,
       "confirmedClosing": 36,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 21
     },
     {
       "date": "2026-09-22",
@@ -623,7 +687,9 @@
       "previouslyUnpriced": 3,
       "confirmed": 60,
       "confirmedClosing": 57,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 30,
+      "expandedNewPrices": 33
     },
     {
       "date": "2026-09-22",
@@ -642,7 +708,9 @@
       "previouslyUnpriced": 25,
       "confirmed": 95,
       "confirmedClosing": 68,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 25
     },
     {
       "date": "2026-09-23",
@@ -661,7 +729,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 30,
       "confirmedClosing": 29,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 17,
+      "expandedNewPrices": 18
     },
     {
       "date": "2026-09-23",
@@ -680,7 +750,9 @@
       "previouslyUnpriced": 5,
       "confirmed": 86,
       "confirmedClosing": 78,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 5
     },
     {
       "date": "2026-09-24",
@@ -699,7 +771,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 33,
       "confirmedClosing": 32,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 2,
+      "expandedNewPrices": 3
     },
     {
       "date": "2026-09-24",
@@ -718,7 +792,9 @@
       "previouslyUnpriced": 2,
       "confirmed": 71,
       "confirmedClosing": 68,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 2
     },
     {
       "date": "2026-09-25",
@@ -737,7 +813,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 23,
       "confirmedClosing": 23,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 4,
+      "expandedNewPrices": 4
     },
     {
       "date": "2026-09-25",
@@ -756,7 +834,9 @@
       "previouslyUnpriced": 1,
       "confirmed": 41,
       "confirmedClosing": 40,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-09-26",
@@ -775,7 +855,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 16,
       "confirmedClosing": 16,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 1,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-09-26",
@@ -794,7 +876,9 @@
       "previouslyUnpriced": 2,
       "confirmed": 33,
       "confirmedClosing": 29,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 2
     },
     {
       "date": "2026-09-27",
@@ -813,7 +897,9 @@
       "previouslyUnpriced": 8,
       "confirmed": 57,
       "confirmedClosing": 49,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 8
     },
     {
       "date": "2026-09-27",
@@ -830,9 +916,11 @@
       "setsAgreed": 77,
       "extraQuotes": 20,
       "previouslyUnpriced": 19,
-      "confirmed": 72,
+      "confirmed": 76,
       "confirmedClosing": 13,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 19
     },
     {
       "date": "2026-09-28",
@@ -851,7 +939,9 @@
       "previouslyUnpriced": 4,
       "confirmed": 67,
       "confirmedClosing": 62,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 31,
+      "expandedNewPrices": 35
     },
     {
       "date": "2026-09-28",
@@ -868,9 +958,11 @@
       "setsAgreed": 98,
       "extraQuotes": 38,
       "previouslyUnpriced": 38,
-      "confirmed": 94,
+      "confirmed": 98,
       "confirmedClosing": 25,
-      "conflict": 1
+      "conflict": 1,
+      "withoutVenue": 0,
+      "expandedNewPrices": 38
     },
     {
       "date": "2026-09-29",
@@ -889,7 +981,9 @@
       "previouslyUnpriced": 3,
       "confirmed": 53,
       "confirmedClosing": 50,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 38,
+      "expandedNewPrices": 41
     },
     {
       "date": "2026-09-29",
@@ -904,11 +998,13 @@
       "winnerAgreed": 105,
       "setsCompared": 105,
       "setsAgreed": 104,
-      "extraQuotes": 32,
-      "previouslyUnpriced": 32,
-      "confirmed": 99,
+      "extraQuotes": 36,
+      "previouslyUnpriced": 36,
+      "confirmed": 104,
       "confirmedClosing": 64,
-      "conflict": 0
+      "conflict": 1,
+      "withoutVenue": 0,
+      "expandedNewPrices": 36
     },
     {
       "date": "2026-09-30",
@@ -927,7 +1023,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 39,
       "confirmedClosing": 39,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 19,
+      "expandedNewPrices": 19
     },
     {
       "date": "2026-09-30",
@@ -942,11 +1040,13 @@
       "winnerAgreed": 102,
       "setsCompared": 102,
       "setsAgreed": 102,
-      "extraQuotes": 5,
-      "previouslyUnpriced": 4,
-      "confirmed": 92,
+      "extraQuotes": 13,
+      "previouslyUnpriced": 12,
+      "confirmed": 102,
       "confirmedClosing": 86,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 12
     },
     {
       "date": "2026-10-01",
@@ -965,7 +1065,9 @@
       "previouslyUnpriced": 2,
       "confirmed": 44,
       "confirmedClosing": 42,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 6,
+      "expandedNewPrices": 8
     },
     {
       "date": "2026-10-01",
@@ -980,11 +1082,13 @@
       "winnerAgreed": 78,
       "setsCompared": 78,
       "setsAgreed": 78,
-      "extraQuotes": 0,
-      "previouslyUnpriced": 0,
-      "confirmed": 71,
+      "extraQuotes": 6,
+      "previouslyUnpriced": 6,
+      "confirmed": 78,
       "confirmedClosing": 71,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 6
     },
     {
       "date": "2026-10-02",
@@ -1003,7 +1107,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 26,
       "confirmedClosing": 26,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 4,
+      "expandedNewPrices": 4
     },
     {
       "date": "2026-10-02",
@@ -1018,11 +1124,13 @@
       "winnerAgreed": 50,
       "setsCompared": 50,
       "setsAgreed": 50,
-      "extraQuotes": 0,
-      "previouslyUnpriced": 0,
-      "confirmed": 48,
+      "extraQuotes": 1,
+      "previouslyUnpriced": 1,
+      "confirmed": 50,
       "confirmedClosing": 48,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 1
     },
     {
       "date": "2026-10-03",
@@ -1041,7 +1149,9 @@
       "previouslyUnpriced": 0,
       "confirmed": 14,
       "confirmedClosing": 14,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 0
     },
     {
       "date": "2026-10-03",
@@ -1058,9 +1168,11 @@
       "setsAgreed": 30,
       "extraQuotes": 1,
       "previouslyUnpriced": 0,
-      "confirmed": 28,
-      "confirmedClosing": 27,
-      "conflict": 0
+      "confirmed": 30,
+      "confirmedClosing": 29,
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 0
     },
     {
       "date": "2026-10-04",
@@ -1079,7 +1191,9 @@
       "previouslyUnpriced": 7,
       "confirmed": 59,
       "confirmedClosing": 52,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 6,
+      "expandedNewPrices": 13
     },
     {
       "date": "2026-10-04",
@@ -1094,11 +1208,13 @@
       "winnerAgreed": 135,
       "setsCompared": 135,
       "setsAgreed": 135,
-      "extraQuotes": 28,
-      "previouslyUnpriced": 28,
-      "confirmed": 100,
+      "extraQuotes": 29,
+      "previouslyUnpriced": 29,
+      "confirmed": 115,
       "confirmedClosing": 25,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 29
     },
     {
       "date": "2026-10-05",
@@ -1117,7 +1233,9 @@
       "previouslyUnpriced": 4,
       "confirmed": 57,
       "confirmedClosing": 53,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 29,
+      "expandedNewPrices": 33
     },
     {
       "date": "2026-10-05",
@@ -1132,11 +1250,13 @@
       "winnerAgreed": 118,
       "setsCompared": 118,
       "setsAgreed": 118,
-      "extraQuotes": 27,
-      "previouslyUnpriced": 27,
-      "confirmed": 90,
+      "extraQuotes": 31,
+      "previouslyUnpriced": 31,
+      "confirmed": 104,
       "confirmedClosing": 30,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 31
     },
     {
       "date": "2026-10-06",
@@ -1155,7 +1275,9 @@
       "previouslyUnpriced": 2,
       "confirmed": 42,
       "confirmedClosing": 40,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 46,
+      "expandedNewPrices": 48
     },
     {
       "date": "2026-10-06",
@@ -1170,11 +1292,13 @@
       "winnerAgreed": 116,
       "setsCompared": 116,
       "setsAgreed": 116,
-      "extraQuotes": 38,
-      "previouslyUnpriced": 38,
-      "confirmed": 92,
+      "extraQuotes": 41,
+      "previouslyUnpriced": 41,
+      "confirmed": 98,
       "confirmedClosing": 52,
-      "conflict": 0
+      "conflict": 0,
+      "withoutVenue": 0,
+      "expandedNewPrices": 41
     }
   ]
 }

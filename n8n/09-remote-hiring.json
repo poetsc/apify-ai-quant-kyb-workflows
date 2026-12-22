@@ -1,0 +1,88 @@
+{
+  "name": "Find remote jobs and prepare a hiring watch",
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "run",
+      "name": "Find remote jobs and prepare a hiring watch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~remote-jobs-aggregator-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.05"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"atsBoards\": [\n    \"ashby:linear\",\n    \"ashby:supabase\",\n    \"greenhouse:gitlab\"\n  ],\n  \"keywords\": [],\n  \"includeDescription\": false,\n  \"maxItems\": 20\n}",
+        "options": {
+          "timeout": 215000
+        }
+      }
+    },
+    {
+      "id": "watch",
+      "name": "Prepare a private ATS input",
+      "position": [
+        760,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const jobs=$input.all().map(x=>x.json);\nconst customBoards=[...new Set(jobs.filter(r=>r.source==='employer' && /^(ashby|lever|greenhouse|smartrecruiters):[a-z0-9_-]+$/i.test(r.board)).map(r=>r.board))].sort();\nreturn [{json:{jobs,watch:customBoards.length?{preset:'NONE',customBoards,maxItems:20,includeDescription:false,remoteOnly:true,stateStoreName:'remote-company-watch',watchChangesOnly:true,onlyNewItems:true,includePreviousValues:true}:null}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Find remote jobs and prepare a hiring watch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find remote jobs and prepare a hiring watch": {
+      "main": [
+        [
+          {
+            "node": "Prepare a private ATS input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

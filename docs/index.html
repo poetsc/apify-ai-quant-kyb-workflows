@@ -8,7 +8,7 @@ nav,footer,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-cont
 @media(max-width:940px){main{grid-template-columns:1fr}}@media(max-width:590px){#boards{grid-template-columns:1fr}.controls{justify-content:flex-start}aside{padding:16px}header p{font-size:16px}}
 </style>
 <nav><strong>POETSC / HIRING WATCH</strong><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/n8n/07-hiring-changes-only.json">Daily n8n workflow ↗</a></nav>
-<header><h1>Which companies are hiring?</h1><p>Pick employers across Greenhouse, Ashby, Lever and SmartRecruiters. Track new roles, salary edits, closures and reopenings without exporting the entire backlog.</p><p><a href="hiring-snapshot.html">See the separate five-company sample from December 22 ↗</a></p><p><a href="hiring-data.html">Explore 111 employer boards by role, pay data and remote flags →</a></p></header>
+<header><h1>Which companies are hiring?</h1><p>Pick employers across Greenhouse, Ashby, Lever and SmartRecruiters. Track new roles, salary edits, closures and reopenings without exporting the entire backlog.</p><p><a href="hiring-snapshot.html">See the separate five-company sample from December 22 ↗</a></p><p><a href="hiring-data.html">Explore 111 employer boards by role, pay data and remote flags →</a></p><p><a href="?export=remote#builder">Try seven job feeds with Linear, Supabase and GitLab →</a></p></header>
 <main id="builder"><div><h2>1. Choose your companies</h2><div class="controls"><input id="search" aria-label="Filter companies" placeholder="Find a company or ATS"><button id="sample">Reset to five</button><button id="clear">Clear</button></div>
 <p>Choose a starter list or search below. Use a separate store for each small group.</p><div class="controls"><button data-group="AI_INFRA">AI infrastructure</button> <button data-group="AI_APPS">AI applications</button> <button data-group="DEVELOPER_TOOLS">Developer tools</button> <button data-group="ROBOTICS">Robotics</button> <button data-group="PAYMENTS">Payments &amp; fintech</button></div>
 <div id="boards"><label><input type="checkbox" value="greenhouse:affirm" >Affirm<small>greenhouse</small></label>
@@ -127,6 +127,7 @@ nav,footer,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-cont
 </div>
 <aside><h2>2. Choose an export</h2>
 <label><input type="radio" name="kind" id="once"> Current openings · one run</label>
+<label><input type="radio" name="kind" id="remote"> Remote + employers · one run</label>
 <label><input type="radio" name="kind" id="daily" checked> Changes only · daily estimate</label>
 <label>Maximum rows per run <input id="limit" type="number" min="1" max="1000" step="1" value="20"></label>
 <label id="state">State store <input id="store" value="five-company-watch" maxlength="50"></label>
@@ -135,11 +136,12 @@ nav,footer,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-cont
 <div class="controls"><button id="copy">Copy JSON</button><a id="launch" class="launch" href="https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github_pages&amp;utm_medium=watchlist&amp;utm_campaign=changes_only">Open in Apify ↗</a></div>
 <span id="msg" role="status"></span></aside></main>
 <section><h2>3. Run a sample</h2>
+<p>Remote + employers returned 50 direct openings and 50 feed listings in our 100-row December 23 test. All 100 application links were distinct after URL normalization. Different links may still point to one vacancy. Start with 20 jobs for up to $0.04005. <a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/n8n/09-remote-hiring.json">Import the n8n example to turn returned employer IDs into an ATS watch</a>.</p>
 <p>For current openings, start with 20 rows and a $0.05 budget. Inspect the sample, then raise the limit and your budget only if you need more. A single export of 1,000 jobs costs $1.50005. The input limits output rows and cannot guarantee a complete inventory.</p><h2>For a daily watch</h2>
 <p>Paste your JSON in the Actor input. Set a run budget of $0.05 for the default 20 changes. The first complete scan saves a baseline with zero job events. Check <code>RUN_REPORT.baseline.tracked</code> and the board coverage before scheduling.</p>
 <p>Run daily with the same settings and one active run per store. Two complete scans must miss a role before a closure is reported. A capped run can leave changes for the next scan. Use a separate store for each watchlist.</p>
 <p>This builder runs in your browser. No credentials, account or payment are required to configure a watchlist. Running the Actor requires an Apify account and available credits.</p></section>
-<footer><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows">Setup guide &amp; Python examples</a><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/examples/ats-5-boards-20-jobs/sample.json">See 20 sample jobs</a></footer>
+<section><h2>More data tools</h2><div class="controls"><a href="play-reviews.html">Google Play reviews</a> <a href="company-news.html">Company news</a> <a href="keyword-gap.html">Keyword overlap</a> <a href="tennis.html">Tennis coverage</a></div></section><footer><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows">Setup guide &amp; Python examples</a><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/examples/ats-5-boards-20-jobs/sample.json">See 20 sample jobs</a></footer>
 <script>
 const el=id=>document.getElementById(id);
 const options=Array.from(el('boards').querySelectorAll('input'));
@@ -147,22 +149,24 @@ function update(){
  const customBoards=options.filter(x=>x.checked).map(x=>x.value);
  const maxItems=Number(el('limit').value),stateStoreName=el('store').value.trim();
  el('count').textContent=customBoards.length+' of '+options.length+' companies selected';
- const once=el('once').checked;
+ const remote=el('remote').checked, once=remote||el('once').checked;
  el('state').hidden=once;
  el('state').style.display=once?'none':'block';
  el('launch').href='https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github_pages&utm_medium=watchlist&utm_campaign='+(once?'jobs_export_v22':'changes_only');
+ if(remote)el('launch').href='https://apify.com/poetsc/remote-jobs-aggregator-api?utm_source=github_pages&utm_medium=watchlist&utm_campaign=remote_v23';
  const ok=customBoards.length && customBoards.length<=15 && Number.isInteger(maxItems) && maxItems>=1 && maxItems<=1000 && (once||/^[a-z0-9]+(-[a-z0-9]+)*$/.test(stateStoreName));
  el('msg').textContent=ok?'':'For this small trial choose 1–15 companies, choose 1–1000 changes and enter a lower-case store name using letters, numbers or hyphens.';
  el('copy').disabled=!ok;
- const price=maxItems*0.0015+0.00005;
+ const price=maxItems*(remote?0.002:0.0015)+0.00005;
  el('cost').textContent=ok?'$'+(once?price:30*price).toFixed(5)+(once?' / run':' / 30 days'):'—';
  el('pricing').textContent=once?'Maximum event charges for one run at $0.0015 per delivered job plus $0.00005 to start. No store or schedule needed.':'Upper bound for 30 daily runs. Each start costs $0.00005 plus $0.0015 per delivered change. At 200 changes over 30 runs you pay $0.3015.';
- el('json').value=ok?JSON.stringify({preset:'NONE',customBoards,maxItems,includeDescription:false,...(once?{}:{stateStoreName,onlyNewItems:true,watchChangesOnly:true,includePreviousValues:true})},null,2):'';
+ if(remote)el('pricing').textContent='Combine seven feeds with the selected companies. $0.002 per job plus $0.00005 to start. Employer descriptions are omitted. Check location restrictions before applying.';
+ el('json').value=ok?JSON.stringify(remote?{atsBoards:customBoards,keywords:[],includeDescription:false,maxItems}:{preset:'NONE',customBoards,maxItems,includeDescription:false,...(once?{}:{stateStoreName,onlyNewItems:true,watchChangesOnly:true,includePreviousValues:true})},null,2):'';
 }
 function filter(){for(const x of options)x.parentElement.style.display=(x.value+' '+x.parentElement.textContent).toLowerCase().includes(el('search').value.trim().toLowerCase())?'':'none'}
 el('search').oninput=filter;
 el('clear').onclick=()=>{options.forEach(x=>x.checked=false);update()};
-const groups={"FIVE_COMPANIES": ["ashby:openai", "greenhouse:anthropic", "greenhouse:vercel", "ashby:linear", "lever:palantir"], "AI_INFRA": ["ashby:anyscale", "ashby:baseten", "ashby:cerebras", "greenhouse:coreweave", "ashby:modal", "ashby:pinecone", "greenhouse:togetherai", "ashby:weaviate"], "AI_APPS": ["ashby:cognition", "ashby:decagon", "ashby:gamma", "ashby:granola", "ashby:harvey", "ashby:legora", "ashby:lovable", "ashby:midjourney", "ashby:runway", "ashby:sierra"], "DEVELOPER_TOOLS": ["ashby:clerk", "ashby:firecrawl", "greenhouse:gitlab", "ashby:langchain", "ashby:n8n", "ashby:supabase", "ashby:railway", "ashby:render", "ashby:resend", "ashby:workos"], "ROBOTICS": ["greenhouse:figureai", "greenhouse:motional", "greenhouse:nuro", "ashby:physicalintelligence", "greenhouse:waymo", "ashby:wayve", "lever:zoox"], "PAYMENTS": ["ashby:airwallex", "greenhouse:affirm", "greenhouse:brex", "greenhouse:chime", "ashby:plaid", "ashby:ramp", "greenhouse:robinhood", "greenhouse:stripe"]};
+const groups={REMOTE_STACK:['ashby:linear','ashby:supabase','greenhouse:gitlab'],"FIVE_COMPANIES": ["ashby:openai", "greenhouse:anthropic", "greenhouse:vercel", "ashby:linear", "lever:palantir"], "AI_INFRA": ["ashby:anyscale", "ashby:baseten", "ashby:cerebras", "greenhouse:coreweave", "ashby:modal", "ashby:pinecone", "greenhouse:togetherai", "ashby:weaviate"], "AI_APPS": ["ashby:cognition", "ashby:decagon", "ashby:gamma", "ashby:granola", "ashby:harvey", "ashby:legora", "ashby:lovable", "ashby:midjourney", "ashby:runway", "ashby:sierra"], "DEVELOPER_TOOLS": ["ashby:clerk", "ashby:firecrawl", "greenhouse:gitlab", "ashby:langchain", "ashby:n8n", "ashby:supabase", "ashby:railway", "ashby:render", "ashby:resend", "ashby:workos"], "ROBOTICS": ["greenhouse:figureai", "greenhouse:motional", "greenhouse:nuro", "ashby:physicalintelligence", "greenhouse:waymo", "ashby:wayve", "lever:zoox"], "PAYMENTS": ["ashby:airwallex", "greenhouse:affirm", "greenhouse:brex", "greenhouse:chime", "ashby:plaid", "ashby:ramp", "greenhouse:robinhood", "greenhouse:stripe"]};
 function selectGroup(key){
  if(!Object.hasOwn(groups,key))return;
  options.forEach(x=>x.checked=groups[key].includes(x.value));
@@ -172,6 +176,7 @@ function selectGroup(key){
 el('sample').onclick=()=>selectGroup('FIVE_COMPANIES');
 document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>selectGroup(b.dataset.group));
 const query=new URLSearchParams(location.search);
+if(query.get('export')==='remote'){el('remote').checked=true;selectGroup('REMOTE_STACK')}
 if(query.get('export')==='once')el('once').checked=true;
 selectGroup(query.get('group'));
 document.addEventListener('input',update);

@@ -6,7 +6,7 @@ import sys
 columns = """matchId legacyMatchId sourceMatchId date dateBasis time startUtc tour
 tournament surface player1 player2 winner score sets status finished agreement
 oddsPlayer1 oddsPlayer2 openingOddsPlayer1 openingOddsPlayer2 quoteOddsPlayer1
-quoteOddsPlayer2 availableOddsType oddsSource closingOrigin quoteSource quoteSourceUrl
+quoteOddsPlayer2 availableOddsType oddsSource closingOrigin quoteSource quoteSourceUrl quoteMatchBasis quoteVenueVerified
 comparedMatchId comparedSourceUrl source sourceTitle sourceUrl license modifications""".split()
 
 

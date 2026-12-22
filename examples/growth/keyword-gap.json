@@ -1,0 +1,8 @@
+{
+  "seeds": [
+    "running shoes",
+    "wireless headphones"
+  ],
+  "minEngines": 2,
+  "maxItems": 20
+}

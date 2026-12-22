@@ -1,0 +1,64 @@
+{
+  "name": "Find ITF quotes with venue disclosure",
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "run",
+      "name": "Find ITF quotes with venue disclosure",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~tennis-results/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.05"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"startDate\": \"2026-09-07\",\n  \"tours\": [\n    \"atp-single\"\n  ],\n  \"tournamentFilter\": \"M15\",\n  \"supplementOdds\": true,\n  \"includeFuturesQuotes\": true,\n  \"oddsFilter\": \"any\",\n  \"maxMatches\": 20\n}",
+        "options": {
+          "timeout": 215000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Find ITF quotes with venue disclosure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

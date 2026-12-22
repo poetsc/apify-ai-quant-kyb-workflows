@@ -1,0 +1,11 @@
+{
+  "startDate": "2026-09-07",
+  "tours": [
+    "atp-single"
+  ],
+  "tournamentFilter": "M15",
+  "supplementOdds": true,
+  "includeFuturesQuotes": true,
+  "oddsFilter": "any",
+  "maxMatches": 20
+}

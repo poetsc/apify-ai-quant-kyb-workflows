@@ -1,0 +1,10 @@
+{
+  "atsBoards": [
+    "ashby:linear",
+    "ashby:supabase",
+    "greenhouse:gitlab"
+  ],
+  "keywords": [],
+  "includeDescription": false,
+  "maxItems": 20
+}

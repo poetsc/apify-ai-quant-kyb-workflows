@@ -1,4 +1,16 @@
-# Job change monitoring and historical tennis data
+# Apify data workflows for hiring, app reviews, news, SEO and tennis
+
+| Start with a free preview | Input | n8n | Maximum for 20 results |
+|---|---|---|---|
+| [Remote jobs + employer boards](https://poetsc.github.io/apify-ai-quant-kyb-workflows/?export=remote#builder) | [JSON](examples/growth/remote-hiring.json) | [09](n8n/09-remote-hiring.json) | $0.04005 |
+| [Android reviews with no visible reply](https://poetsc.github.io/apify-ai-quant-kyb-workflows/play-reviews.html) | [JSON](examples/growth/play-reviews.json) | [10](n8n/10-play-reviews.json) | $0.01005 |
+| [Compare company news](https://poetsc.github.io/apify-ai-quant-kyb-workflows/company-news.html) | [JSON](examples/growth/company-news.json) | [11](n8n/11-company-news.json) | $0.04005 |
+| [Find phrases shared by search engines](https://poetsc.github.io/apify-ai-quant-kyb-workflows/keyword-gap.html) | [JSON](examples/growth/keyword-gap.json) | [12](n8n/12-keyword-gap.json) | $0.02005 |
+| [Tennis price coverage](https://poetsc.github.io/apify-ai-quant-kyb-workflows/tennis.html) | [JSON](examples/growth/itf-odds.json) | [13](n8n/13-itf-odds.json) | $0.04005 |
+
+[Workflow setup and watchlist instructions](examples/growth)
+
+## Hiring and tennis examples
 
 Run a small example from the command line or import a workflow into n8n. The two manual examples use a **$0.05 limit per invocation** and request up to 20 results each. See the saved samples before spending credits.
 

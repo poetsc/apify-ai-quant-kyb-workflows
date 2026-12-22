@@ -1,0 +1,12 @@
+{
+  "mode": "reviews",
+  "appIds": [
+    "com.spotify.music"
+  ],
+  "countries": [
+    "us"
+  ],
+  "replyFilter": "unanswered",
+  "maxRating": 2,
+  "maxItems": 20
+}
