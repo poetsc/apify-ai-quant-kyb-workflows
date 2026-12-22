@@ -4,14 +4,22 @@
     {
       "parameters": {
         "rule": {
-          "interval": [{ "field": "weeks", "weeksInterval": 1 }]
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1
+            }
+          ]
         }
       },
       "id": "schedule-trigger",
       "name": "Weekly Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [240, 300]
+      "position": [
+        240,
+        300
+      ]
     },
     {
       "parameters": {
@@ -20,18 +28,26 @@
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
-            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.25"
+            }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"mode\": \"questions_expand\",\n  \"seeds\": [\"ai agent\", \"crm software\", \"workflow automation\"],\n  \"engines\": [\"google\", \"youtube\", \"google_shopping\", \"amazon\", \"bing\", \"duckduckgo\"],\n  \"maxModifiersPerSeed\": 10,\n  \"stateStoreName\": \"n8n-weekly-seo-keywords\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 150\n}"
+        "jsonBody": "{\n  \"mode\": \"questions_expand\",\n  \"seeds\": [\"ai agent\", \"crm software\", \"workflow automation\"],\n  \"engines\": [\"google\", \"youtube\", \"google_shopping\", \"amazon\", \"bing\", \"duckduckgo\"],\n  \"maxModifiersPerSeed\": 10,\n  \"stateStoreName\": \"n8n-weekly-seo-keywords\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 150\n}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "id": "apify-keywords",
       "name": "Fetch New Multi-Engine Keywords",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [480, 300]
+      "position": [
+        480,
+        300
+      ]
     },
     {
       "parameters": {
@@ -40,7 +56,10 @@
             {
               "leftValue": "={{ $json.crossEngineDemandScore }}",
               "rightValue": 65,
-              "operator": { "type": "number", "operation": "gte" }
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
             }
           ]
         }
@@ -49,12 +68,38 @@
       "name": "High Cross-Engine Demand (>=65)",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2,
-      "position": [720, 300]
+      "position": [
+        720,
+        300
+      ]
     }
   ],
   "connections": {
-    "Weekly Schedule": { "main": [[{ "node": "Fetch New Multi-Engine Keywords", "type": "main", "index": 0 }]] },
-    "Fetch New Multi-Engine Keywords": { "main": [[{ "node": "High Cross-Engine Demand (>=65)", "type": "main", "index": 0 }]] }
+    "Weekly Schedule": {
+      "main": [
+        [
+          {
+            "node": "Fetch New Multi-Engine Keywords",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch New Multi-Engine Keywords": {
+      "main": [
+        [
+          {
+            "node": "High Cross-Engine Demand (>=65)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
-  "settings": { "executionOrder": "v1" }
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
 }

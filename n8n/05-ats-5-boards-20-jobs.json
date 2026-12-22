@@ -1,0 +1,64 @@
+{
+  "name": "Track hiring across five companies",
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "run",
+      "name": "Track hiring across five companies",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~ats-tech-jobs-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.05"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"preset\": \"NONE\",\n  \"customBoards\": [\n    \"ashby:openai\",\n    \"greenhouse:anthropic\",\n    \"greenhouse:vercel\",\n    \"ashby:linear\",\n    \"lever:palantir\"\n  ],\n  \"maxItems\": 20,\n  \"includeDescription\": false\n}",
+        "options": {
+          "timeout": 215000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Track hiring across five companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

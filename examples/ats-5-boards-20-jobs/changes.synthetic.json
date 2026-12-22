@@ -1,0 +1,31 @@
+[
+  {
+    "scenario": "first observation",
+    "jobId": "demo:one",
+    "changeType": "new"
+  },
+  {
+    "scenario": "salary edit",
+    "jobId": "demo:one",
+    "changeType": "changed",
+    "changedFields": [
+      "salaryMin"
+    ],
+    "salaryMin": 120000
+  },
+  {
+    "scenario": "two complete scans without this posting",
+    "jobId": "demo:one",
+    "changeType": "closed",
+    "closed": true
+  },
+  {
+    "scenario": "board request failed",
+    "coverage": {
+      "board": "demo",
+      "failed": true,
+      "complete": false
+    },
+    "closureEvents": 0
+  }
+]

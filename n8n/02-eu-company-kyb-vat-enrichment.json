@@ -1,76 +1,69 @@
 {
-  "name": "EU Company KYB + VIES VAT + Brand Kit Webhook Enrichment",
+  "name": "Inspect registry evidence for one company",
   "nodes": [
     {
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "kyb-enrich",
-        "responseMode": "lastNode"
-      },
       "id": "webhook-in",
       "name": "Inbound CRM Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [220, 300]
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kyb-enrich",
+        "responseMode": "lastNode",
+        "authentication": "headerAuth"
+      }
     },
     {
+      "id": "run",
+      "name": "Inspect registry evidence for one company",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/poetsc~eu-global-company-kyb-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
-            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.05"
+            }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ mode: 'kyb_bundle', queries: [$json.body.companyName || 'Doctolib'], registries: ['fr_sirene', 'uk_ch', 'no_brreg', 'fi_prh'], vatNumbers: $json.body.vatNumber ? [$json.body.vatNumber] : [], includeParentTree: true, maxItems: 1 }) }}"
-      },
-      "id": "apify-kyb",
-      "name": "Run Official EU & Global KYB Bundle",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [460, 220]
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "https://api.apify.com/v2/acts/poetsc~brand-domain-legal-intel-api/run-sync-get-dataset-items",
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
-            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
-          ]
-        },
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ mode: 'company_to_domain', companies: [$json.body.companyName || 'Doctolib'], verifyReachable: true, maxItems: 1 }) }}"
-      },
-      "id": "apify-domain",
-      "name": "Resolve Official Domain & Logo",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [460, 400]
-    },
-    {
-      "parameters": { "mode": "combine", "combineBy": "combineByPosition" },
-      "id": "merge-enrichment",
-      "name": "Combine KYB + Domain Profile",
-      "type": "n8n-nodes-base.merge",
-      "typeVersion": 3,
-      "position": [720, 300]
+        "jsonBody": "={{ JSON.stringify({ mode: 'kyb_bundle', entities: [{ query: $json.body.companyName, lei: $json.body.lei, registrationId: $json.body.registrationId, country: $json.body.country, vatNumber: $json.body.vatNumber }], registries: ['fr_sirene', 'uk_ch', 'no_brreg', 'fi_prh'], maxItems: 1 }) }}",
+        "options": {
+          "timeout": 215000
+        }
+      }
     }
   ],
   "connections": {
     "Inbound CRM Webhook": {
-      "main": [[
-        { "node": "Run Official EU & Global KYB Bundle", "type": "main", "index": 0 },
-        { "node": "Resolve Official Domain & Logo", "type": "main", "index": 0 }
-      ]]
-    },
-    "Run Official EU & Global KYB Bundle": { "main": [[{ "node": "Combine KYB + Domain Profile", "type": "main", "index": 0 }]] },
-    "Resolve Official Domain & Logo": { "main": [[{ "node": "Combine KYB + Domain Profile", "type": "main", "index": 1 }]] }
+      "main": [
+        [
+          {
+            "node": "Inspect registry evidence for one company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
-  "settings": { "executionOrder": "v1" }
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
 }

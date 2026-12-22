@@ -1,51 +1,40 @@
-# Zero-Proxy AI Quant, EU KYB, SEO & Dataset ETL Workflows (n8n + Claude MCP + Python)
+# Job change monitoring and historical tennis data
 
-Production-ready **n8n workflow JSON templates**, **Claude Desktop / Cursor MCP configs**, and **Python/Node starter scripts** for zero-proxy B2B, financial quant, SEO/GEO, and data-cleaning automation powered by [Apify](https://apify.com/poetsc).
+Run a small example from the command line or import a workflow into n8n. The two manual examples use a **$0.05 limit per invocation** and request up to 20 results each. See the saved samples before spending credits.
 
-```mermaid
-flowchart LR
-  S["Schedule / Webhook / Claude MCP"] --> A1["6-Engine SEO Autocomplete"]
-  S --> A2["EU & Global Official KYB + VIES VAT"]
-  S --> A3["SEC 13F + XBRL + TradingView Quant"]
-  S --> A4["Company Domain + Brand Kit + Impressum"]
-  A1 --> OUT1["SEO/GEO Crawler + Slack / Sheets"]
-  A2 --> OUT2["CRM / Compliance Webhook"]
-  A3 --> OUT3["Quant Alerts / Python Backtest"]
-  A4 --> OUT2
+| Example | Input and output | Run it |
+|---|---|---|
+| [Five-company hiring watch](https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github&utm_medium=example&utm_campaign=jobs_v2) | [Input](examples/ats-5-boards-20-jobs/input.json) · [20 jobs](examples/ats-5-boards-20-jobs/sample.json) · [Illustrative changes](examples/ats-5-boards-20-jobs/changes.synthetic.json) | [Import n8n](n8n/05-ats-5-boards-20-jobs.json) |
+| [Historical ATP and WTA singles](https://apify.com/poetsc/tennis-results?utm_source=github&utm_medium=example&utm_campaign=singles_v2) | [Input](examples/tennis-history-20-singles/input.json) · [20 results](examples/tennis-history-20-singles/sample.json) · [Coverage](examples/tennis-history-20-singles/coverage.json) | [Import n8n](n8n/06-tennis-history-20-singles.json) |
+
+## Python
+
+Provide an Apify API token in the local environment as APIFY_TOKEN. The [sample runner](scripts/python/run_sample.py) uses the Python 3 standard library.
+
+```sh
+python3 scripts/python/run_sample.py jobs
+python3 scripts/python/run_sample.py tennis
 ```
 
-## Included Turnkey Templates
+To store a baseline and resume, add `--store my-hiring-watch` or `--store my-tennis-archive` on the first and subsequent runs. Serialize runs for a given store. A capped run can leave more results for the next run. Once all matches have been delivered, an unchanged repeat returns zero rows. Startup fees can still apply.
 
-| File | Stack | What It Automates | Powered By |
-|---|---|---|---|
-| `n8n/01-daily-seo-keyword-monitor.json` | n8n | Weekly incremental 6-engine autocomplete keyword watcher (`onlyNewItems: true`) → high-demand commercial alerts | [Keyword Autocomplete & SEO API](https://apify.com/poetsc/keyword-autocomplete-seo-api) |
-| `n8n/02-eu-company-kyb-vat-enrichment.json` | n8n | Real-time webhook: company name → GLEIF LEI + France SIRENE/UK CH/Nordics + EU VIES VAT + Domain Brand Kit | [EU & Global Company KYB API](https://apify.com/poetsc/eu-global-company-kyb-api) + [Brand & Domain Intel API](https://apify.com/poetsc/brand-domain-legal-intel-api) |
-| `n8n/03-daily-quant-oversold-13f-alert.json` | n8n | Daily US market-close scan for oversold NYSE/NASDAQ stocks (`RSI < 35`) + quarterly SEC 13F hedge fund buys & `EXITED_POSITION` alerts | [SEC 13F, XBRL & TradingView Quant API](https://apify.com/poetsc/sec-13f-tradingview-quant-api) |
-| `n8n/04-multi-actor-etl-excel-export.json` | n8n | *(Preview — ETL Actor launching soon)* Multi-run Apify Dataset merge, dedupe, PII redaction & Excel `.xlsx` export | `poetsc/dataset-etl-cleaner-api` *(Coming Soon)* |
-| `mcp/claude-desktop-config.json` | Claude / Cursor | Connect live zero-proxy data APIs directly to AI agents via `mcp.apify.com` | [Apify MCP Server](https://mcp.apify.com) |
-| `scripts/python/sec_13f_tracker.py` | Python 3 | Track Berkshire Hathaway, Scion, Pershing Square & Bridgewater 13F new buys & full exits + audited XBRL FCF | [SEC 13F, XBRL & TradingView Quant API](https://apify.com/poetsc/sec-13f-tradingview-quant-api) |
-| `scripts/python/multi_engine_seo_gap.py` | Python 3 | Mine cross-engine autocomplete consensus across Google, YouTube, Shopping, Amazon, Bing & DuckDuckGo | [Keyword Autocomplete & SEO API](https://apify.com/poetsc/keyword-autocomplete-seo-api) |
-| `scripts/node/eu_kyb_batch.mjs` | Node 20+ | Batch verify EU VAT numbers (VIES) + GLEIF LEI ownership trees + official French/UK/Nordic company registries | [EU & Global Company KYB API](https://apify.com/poetsc/eu-global-company-kyb-api) |
+## n8n
 
-## Quick Start
+Import a JSON file from [n8n](n8n). Choose an HTTP Header Auth credential for each Apify request. Use the header name `Authorization` and a value of `Bearer YOUR_APIFY_TOKEN`. Keep the token in the credential manager. Samples 05 and 06 use manual triggers. For incremental runs, add `stateStoreName` and `onlyNewItems` to the JSON input before creating a schedule.
 
-1. Grab a free Apify API token from [console.apify.com/settings/integrations](https://console.apify.com/settings/integrations) (`$5/mo` free usage included — enough for thousands of API records).
-2. Set `export APIFY_TOKEN="apify_api_..."`.
-3. Import any JSON file from `n8n/` into n8n (**Workflows → Import from File**), or run a Python/Node script directly:
+- 01 watches selected search engines weekly. Its example picks six of the seven available engines.
+- 02 accepts a protected CRM webhook. Set a separate inbound Header Auth credential. Provide companyName and optional country, registrationId, lei and vatNumber. Candidate lists do not establish identity. A VIES result does not prove ownership.
+- 03 screens markets and keeps 13F changes only when the comparison is available. Verify accession numbers and report dates before interpreting changes.
+- 04 is disabled and requires a private ETL Actor. It cannot be run with the public examples alone.
 
-```bash
-python3 scripts/python/sec_13f_tracker.py
-python3 scripts/python/multi_engine_seo_gap.py
-node scripts/node/eu_kyb_batch.mjs
-```
+[Agent configuration](mcp/claude-desktop-config.json) · [Prompts](mcp/agent-prompts.md) · [Python scripts](scripts/python) · [Node example](scripts/node)
 
-## Full Zero-Proxy API Catalog (`poetsc`)
+## What the samples show
 
-- **SEO, Web & App Intelligence**: [Keyword Autocomplete (6 Engines)](https://apify.com/poetsc/keyword-autocomplete-seo-api) · [SEO, GEO/AEO & Markdown RAG Crawler](https://apify.com/poetsc/seo-geo-markdown-crawler) · [Domain RDAP/DNS/SSL](https://apify.com/poetsc/domain-rdap-dns-intel-api) · [Apple App Store ASO](https://apify.com/poetsc/app-store-aso-api) · [Google Play ASO](https://apify.com/poetsc/google-play-aso-api) · [Chrome/Firefox/VS Code Extensions](https://apify.com/poetsc/chrome-extensions-marketplace-api)
-- **B2B KYB, Tenders & Startups**: [EU & Global Company KYB (7 Official Sources)](https://apify.com/poetsc/eu-global-company-kyb-api) · [Company Domain, Brand Kit & Impressum](https://apify.com/poetsc/brand-domain-legal-intel-api) · [US & UK Gov Tenders](https://apify.com/poetsc/us-uk-gov-tenders-api) · [EU TED Tenders](https://apify.com/poetsc/eu-tenders-api) · [YC & Hacker News Intel](https://apify.com/poetsc/yc-hackernews-intel-api)
-- **Financial Quant & Crypto**: [SEC 13F, XBRL & TradingView Screener](https://apify.com/poetsc/sec-13f-tradingview-quant-api) · [Yahoo Finance Options & Greeks](https://apify.com/poetsc/yahoo-finance-options-api) · [SEC Form D & Form 4](https://apify.com/poetsc/sec-startup-funding-api) · [Crypto DEX, DeFi & Hyperliquid Perps](https://apify.com/poetsc/crypto-defi-perps-api) · [Polymarket & Kalshi Prediction Markets](https://apify.com/poetsc/prediction-markets-api)
-- **AI, RAG & Document Parsing**: [PDF to Markdown & RAG Chunks](https://apify.com/poetsc/pdf-to-markdown-api) · [Substack Newsletter API](https://apify.com/poetsc/substack-newsletter-api) · [Apple Podcasts & RSS Episodes](https://apify.com/poetsc/apple-podcasts-rss-api) · [Academic Papers & Citations](https://apify.com/poetsc/academic-papers-api) · [Google News & RSS Feed API](https://apify.com/poetsc/google-news-rss-api) *(Dataset ETL & PII Cleaner coming soon)*
+The December 22, 2026 jobs run returned 20 postings across five companies, two with salary minima. The public sample contains selected fields. A second local benchmark requested 50 jobs from 14 AI boards and returned all 14. Across 40 boards, 39 supplied jobs, one had no postings and one reached its page limit. An incomplete scan cannot close a posting. Closure requires two complete scans without its ID. Check the RUN_REPORT record for board coverage.
 
-## License
+**Tennis is in partial service during a data source migration.** The fixed date of September 24, 2026 produced a sample of 20 singles results with scores. Ten had paired closing prices. Schedules, doubles, legacy IDs, live scores and seasons outside 2021–2026 are unavailable. The archive contains gaps. UTC dates in the coverage file with no rows may indicate missing data or no matches. Scores with unclear orientation are left empty. The coverage checks compare the importer with the source file. They cannot measure whether every tournament was covered.
 
-MIT
+## License and attribution
+
+The scripts and workflow templates use the [MIT license](LICENSE). The tennis sample is adapted from [Valuebetennis, Tennis results and odds since 2021](https://www.valuebetennis.com/en/donnees.htm), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include UTC timestamps, player order, field normalization and prior-date statistics. Preserve attribution and links. The jobs sample contains factual posting fields and links to the original employers. No affiliation is implied.

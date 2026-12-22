@@ -1,0 +1,12 @@
+{
+  "preset": "NONE",
+  "customBoards": [
+    "ashby:openai",
+    "greenhouse:anthropic",
+    "greenhouse:vercel",
+    "ashby:linear",
+    "lever:palantir"
+  ],
+  "maxItems": 20,
+  "includeDescription": false
+}

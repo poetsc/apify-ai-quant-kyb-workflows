@@ -13,10 +13,10 @@ if (!TOKEN) {
 
 async function callActor(slug, input) {
   const resp = await fetch(
-    `https://api.apify.com/v2/acts/${slug}/run-sync-get-dataset-items?token=${encodeURIComponent(TOKEN)}`,
+    `https://api.apify.com/v2/acts/${slug}/run-sync-get-dataset-items?maxTotalChargeUsd=0.05`,
     {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + TOKEN },
       body: JSON.stringify(input),
     },
   );
@@ -26,9 +26,8 @@ async function callActor(slug, input) {
 
 const kyb = await callActor('poetsc~eu-global-company-kyb-api', {
   mode: 'kyb_bundle',
-  queries: ['Doctolib', 'Equinor', 'Supercell'],
+  entities: [{ query: 'Doctolib', country: 'FR', registrationId: '794598813' }, { query: 'Equinor', country: 'NO' }],
   registries: ['fr_sirene', 'uk_ch', 'no_brreg', 'fi_prh'],
-  vatNumbers: ['IE6388047V', 'DE129274202'],
   includeParentTree: true,
   maxItems: 5,
 });
@@ -42,6 +41,6 @@ console.table(
     status: r.status,
     revenueEur: r.latestRevenueEur,
     employees: r.employees,
-    vatValid: r.vatVerification?.valid ?? '-',
+    matchStatus: r.matchStatus,
   })),
 );

@@ -1,5 +1,5 @@
 {
-  "name": "Multi-Actor Apify Dataset Merge, PII Redact & Excel (.xlsx) Export",
+  "name": "Private ETL example (requires access)",
   "nodes": [
     {
       "parameters": {},
@@ -7,7 +7,11 @@
       "name": "Manual or Upstream Webhook Trigger",
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
-      "position": [220, 300]
+      "position": [
+        220,
+        300
+      ],
+      "disabled": true
     },
     {
       "parameters": {
@@ -16,19 +20,31 @@
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
-            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" },
-            { "name": "waitForFinish", "value": "120" }
+            {
+              "name": "waitForFinish",
+              "value": "120"
+            },
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.25"
+            }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"mode\": \"convert_export\",\n  \"datasetIds\": [\"REPLACE_WITH_DATASET_ID_1\", \"REPLACE_WITH_DATASET_ID_2\"],\n  \"dedupeFields\": [\"url\"],\n  \"dedupeStrategy\": \"url_normalized\",\n  \"flattenNested\": true,\n  \"redactPii\": true,\n  \"exportFormats\": [\"xlsx\", \"csv\", \"jsonl\"]\n}"
+        "jsonBody": "{\n  \"mode\": \"convert_export\",\n  \"datasetIds\": [\"REPLACE_WITH_DATASET_ID_1\", \"REPLACE_WITH_DATASET_ID_2\"],\n  \"dedupeFields\": [\"url\"],\n  \"dedupeStrategy\": \"url_normalized\",\n  \"flattenNested\": true,\n  \"redactPii\": true,\n  \"exportFormats\": [\"xlsx\", \"csv\", \"jsonl\"]\n}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "id": "apify-etl",
       "name": "Merge, Dedupe, Redact PII & Export XLSX",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [480, 300]
+      "position": [
+        480,
+        300
+      ],
+      "disabled": true
     },
     {
       "parameters": {
@@ -38,12 +54,39 @@
       "name": "Build Downloadable XLSX & Report URLs",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [740, 300]
+      "position": [
+        740,
+        300
+      ],
+      "disabled": true
     }
   ],
   "connections": {
-    "Manual or Upstream Webhook Trigger": { "main": [[{ "node": "Merge, Dedupe, Redact PII & Export XLSX", "type": "main", "index": 0 }]] },
-    "Merge, Dedupe, Redact PII & Export XLSX": { "main": [[{ "node": "Build Downloadable XLSX & Report URLs", "type": "main", "index": 0 }]] }
+    "Manual or Upstream Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Merge, Dedupe, Redact PII & Export XLSX",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge, Dedupe, Redact PII & Export XLSX": {
+      "main": [
+        [
+          {
+            "node": "Build Downloadable XLSX & Report URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
-  "settings": { "executionOrder": "v1" }
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
 }

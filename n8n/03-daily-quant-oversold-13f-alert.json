@@ -4,14 +4,22 @@
     {
       "parameters": {
         "rule": {
-          "interval": [{ "field": "cronExpression", "expression": "15 21 * * 1-5" }]
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "15 21 * * 1-5"
+            }
+          ]
         }
       },
       "id": "cron-close",
       "name": "US Market Close (Mon-Fri 21:15 UTC)",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [220, 300]
+      "position": [
+        220,
+        300
+      ]
     },
     {
       "parameters": {
@@ -20,18 +28,26 @@
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
-            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.25"
+            }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"mode\": \"tradingview_screener\",\n  \"market\": \"america\",\n  \"strategyPreset\": \"oversold_rsi\",\n  \"includeOtc\": false,\n  \"stateStoreName\": \"n8n-daily-oversold-nyse\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 25\n}"
+        "jsonBody": "{\n  \"mode\": \"tradingview_screener\",\n  \"market\": \"america\",\n  \"strategyPreset\": \"oversold_rsi\",\n  \"includeOtc\": false,\n  \"stateStoreName\": \"n8n-daily-oversold-nyse\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 25\n}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "id": "apify-tv-oversold",
       "name": "Scan New Oversold NYSE/NASDAQ Stocks",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [480, 220]
+      "position": [
+        480,
+        220
+      ]
     },
     {
       "parameters": {
@@ -40,27 +56,72 @@
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
-            { "name": "token", "value": "={{ $env.APIFY_TOKEN }}" }
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.25"
+            }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"mode\": \"sec_13f_holdings\",\n  \"fundManagers\": [\"berkshire\", \"pershing_square\", \"scion\", \"bridgewater\"],\n  \"comparePriorQuarter\": true,\n  \"includeExitedPositions\": true,\n  \"stateStoreName\": \"n8n-sec-13f-alerts\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 40\n}"
+        "jsonBody": "{\n  \"mode\": \"sec_13f_holdings\",\n  \"fundManagers\": [\n    \"berkshire\",\n    \"pershing_square\",\n    \"scion\",\n    \"bridgewater\"\n  ],\n  \"comparePriorQuarter\": true,\n  \"includeExitedPositions\": true,\n  \"stateStoreName\": \"n8n-sec-13f-alerts\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 40,\n  \"scanLimit\": 400\n}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "id": "apify-13f",
       "name": "Check New SEC 13F Buys & Exits",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [480, 400]
+      "position": [
+        480,
+        400
+      ]
+    },
+    {
+      "id": "verified",
+      "name": "Keep comparable filing changes",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        400
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().filter(({json:r}) =>\n  r.comparisonStatus === 'available' && r.reportDate && r.priorReportDate && !r.amended &&\n  ['NEW_POSITION', 'EXITED_POSITION', 'INCREASED', 'DECREASED'].includes(r.qoqStatus));"
+      }
     }
   ],
   "connections": {
     "US Market Close (Mon-Fri 21:15 UTC)": {
-      "main": [[
-        { "node": "Scan New Oversold NYSE/NASDAQ Stocks", "type": "main", "index": 0 },
-        { "node": "Check New SEC 13F Buys & Exits", "type": "main", "index": 0 }
-      ]]
+      "main": [
+        [
+          {
+            "node": "Scan New Oversold NYSE/NASDAQ Stocks",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Check New SEC 13F Buys & Exits",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check New SEC 13F Buys & Exits": {
+      "main": [
+        [
+          {
+            "node": "Keep comparable filing changes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "settings": { "executionOrder": "v1" }
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
 }

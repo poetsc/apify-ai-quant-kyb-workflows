@@ -2,11 +2,11 @@
 
 After adding `claude-desktop-config.json` to Claude Desktop, Cursor, or Windsurf, paste any of these prompts directly:
 
-1. **Hedge Fund 13F Activity**: *"Use `poetsc/sec-13f-tradingview-quant-api` (`sec_13f_holdings`) to check Berkshire Hathaway and Pershing Square's latest 13F filings. Highlight all `NEW_POSITION` buys and `EXITED_POSITION` full exits, then pull 5-year audited Free Cash Flow via `sec_xbrl_financials` for the top 3 new buys."*
+1. Use `poetsc/sec-13f-tradingview-quant-api` for Berkshire 13F holdings. Report changes only when `comparisonStatus` equals `available`. Cite both report dates and the filing.
 2. **Oversold Large-Cap NYSE/NASDAQ Scan**: *"Run `poetsc/sec-13f-tradingview-quant-api` (`tradingview_screener`, `america`, `oversold_rsi`, `includeOtc: false`) and rank the top 10 oversold stocks by market cap with RSI, MACD, and TTM P/E."*
 3. **Crypto Market-Cap Momentum**: *"Scan top 20 crypto coins by real market cap using `poetsc/sec-13f-tradingview-quant-api` (`market: crypto`, `strategyPreset: top_market_cap`) and flag any coin where `EMA50 > EMA200` and `RSI < 60`."*
 4. **6-Engine Long-Tail SEO Mining**: *"Run `poetsc/keyword-autocomplete-seo-api` (`questions_expand`) for `'ai agent'` and `'rag pipeline'` across Google, YouTube, Bing, Amazon, and DuckDuckGo. Group the top 30 commercial/question keywords into a 4-week blog & YouTube content calendar."*
-5. **EU Vendor KYB & VAT Compliance Check**: *"Use `poetsc/eu-global-company-kyb-api` (`kyb_bundle`) to run an official KYB check on Doctolib (FR) and Equinor (NO), validate VAT `IE6388047V`, and summarize legal status, audited revenue, and parent entity."*
+5. Use `poetsc/eu-global-company-kyb-api` for registry evidence. Keep unmatched candidates separate. Only attribute identifiers to the same entity with verified country and registration ID. List any VIES result separately.
 6. **B2B Prospect Brand Kit & Legal Entity**: *"Resolve `Stripe`, `Linear`, `Vercel`, and `Hetzner` using `poetsc/brand-domain-legal-intel-api` (`company_to_domain` + `brand_kit`) and build a Markdown table with domain, logo URL, brand hex colors, and webfonts."*
 7. **US + UK + EU Government RFP Digest**: *"Pull active cybersecurity tenders published in the last 7 days using `poetsc/us-uk-gov-tenders-api` and `poetsc/eu-tenders-api`, and summarize the top 15 opportunities by deadline and budget."*
 8. **YC Startup Enrichment Pipeline**: *"Fetch active W26/S25 AI startups from `poetsc/yc-hackernews-intel-api`, audit their `llms.txt` & SEO readiness with `poetsc/seo-geo-markdown-crawler`, and verify their domain DNS/DMARC security with `poetsc/domain-rdap-dns-intel-api`."*

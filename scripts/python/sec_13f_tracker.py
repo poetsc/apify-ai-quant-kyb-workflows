@@ -17,11 +17,11 @@ if not TOKEN:
 
 
 def run_actor(actor_slug: str, payload: dict) -> list[dict]:
-    url = f"https://api.apify.com/v2/acts/{actor_slug}/run-sync-get-dataset-items?token={TOKEN}"
+    url = f"https://api.apify.com/v2/acts/{actor_slug}/run-sync-get-dataset-items?maxTotalChargeUsd=0.25"
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "Authorization": "Bearer "+TOKEN},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=120) as resp:
@@ -42,6 +42,8 @@ def main():
     )
 
     for row in holdings:
+        if row.get('comparisonStatus') != 'available' or row.get('amended'):
+            continue
         status = row.get("qoqStatus") or "N/A"
         if status in ("NEW_POSITION", "EXITED_POSITION", "INCREASED", "DECREASED"):
             val_m = (row.get("valueUsd") or row.get("priorValueUsd") or 0) / 1e6

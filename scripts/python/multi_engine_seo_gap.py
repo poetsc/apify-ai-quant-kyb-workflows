@@ -18,7 +18,7 @@ if not TOKEN:
 
 
 def main():
-    url = f"https://api.apify.com/v2/acts/poetsc~keyword-autocomplete-seo-api/run-sync-get-dataset-items?token={TOKEN}"
+    url = f"https://api.apify.com/v2/acts/poetsc~keyword-autocomplete-seo-api/run-sync-get-dataset-items?maxTotalChargeUsd=0.25"
     payload = {
         "mode": "questions_expand",
         "seeds": ["ai agent", "crm software"],
@@ -29,7 +29,7 @@ def main():
     req = urllib.request.Request(
         url,
         data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", "Authorization": "Bearer "+TOKEN},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=120) as resp:
