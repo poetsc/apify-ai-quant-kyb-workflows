@@ -8,46 +8,119 @@ nav,footer,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-cont
 @media(max-width:940px){main{grid-template-columns:1fr}}@media(max-width:590px){#boards{grid-template-columns:1fr}.controls{justify-content:flex-start}aside{padding:16px}header p{font-size:16px}}
 </style>
 <nav><strong>POETSC / HIRING WATCH</strong><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/n8n/07-hiring-changes-only.json">Daily n8n workflow ↗</a></nav>
-<header><h1>Which companies are hiring?</h1><p>Pick employers across Greenhouse, Ashby, Lever and SmartRecruiters. Track new roles, salary edits, closures and reopenings without exporting the entire backlog.</p><p><a href="hiring-snapshot.html">See 2,053 postings at five companies in the December 22 snapshot ↗</a></p></header>
+<header><h1>Which companies are hiring?</h1><p>Pick employers across Greenhouse, Ashby, Lever and SmartRecruiters. Track new roles, salary edits, closures and reopenings without exporting the entire backlog.</p><p><a href="hiring-snapshot.html">See the separate five-company sample from December 22 ↗</a></p><p><a href="hiring-data.html">Explore 111 employer boards by role, pay data and remote flags →</a></p></header>
 <main id="builder"><div><h2>1. Choose your companies</h2><div class="controls"><input id="search" aria-label="Filter companies" placeholder="Find a company or ATS"><button id="sample">Reset to five</button><button id="clear">Clear</button></div>
+<p>Choose a starter list or search below. Use a separate store for each small group.</p><div class="controls"><button data-group="AI_INFRA">AI infrastructure</button> <button data-group="AI_APPS">AI applications</button> <button data-group="DEVELOPER_TOOLS">Developer tools</button> <button data-group="ROBOTICS">Robotics</button> <button data-group="PAYMENTS">Payments &amp; fintech</button></div>
 <div id="boards"><label><input type="checkbox" value="greenhouse:affirm" >Affirm<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:airbnb" >Airbnb<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:airtable" >Airtable<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:airwallex" >Airwallex<small>ashby</small></label>
 <label><input type="checkbox" value="greenhouse:anthropic" checked>Anthropic<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:anyscale" >Anyscale<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:appian" >Appian Corporation <small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:ashby" >Ashby<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:astranis" >Astranis<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:baseten" >Baseten<small>ashby</small></label>
+<label><input type="checkbox" value="lever:binance" >Binance<small>lever</small></label>
 <label><input type="checkbox" value="greenhouse:brex" >Brex<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:calm" >Calm.com<small>greenhouse</small></label>
 <label><input type="checkbox" value="smartrecruiters:Canva" >Canva<small>smartrecruiters</small></label>
+<label><input type="checkbox" value="ashby:cerebras" >Cerebras<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:checkr" >Checkr<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:chime" >Chime<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:clerk" >Clerk<small>ashby</small></label>
 <label><input type="checkbox" value="greenhouse:cloudflare" >Cloudflare<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:cognition" >Cognition<small>ashby</small></label>
 <label><input type="checkbox" value="ashby:cohere" >Cohere<small>ashby</small></label>
-<label><input type="checkbox" value="greenhouse:coinbase" >Coinbase<small>greenhouse</small></label>
+<label><input type="checkbox" value="lever:contentsquare" >Contentsquare<small>lever</small></label>
+<label><input type="checkbox" value="greenhouse:coreweave" >CoreWeave<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:databricks" >Databricks<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:datadog" >Datadog<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:decagon" >Decagon<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:deepgram" >Deepgram<small>ashby</small></label>
 <label><input type="checkbox" value="greenhouse:discord" >Discord<small>greenhouse</small></label>
-<label><input type="checkbox" value="greenhouse:dropbox" >Dropbox<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:duolingo" >Duolingo<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:elastic" >Elastic<small>greenhouse</small></label>
 <label><input type="checkbox" value="ashby:elevenlabs" >ElevenLabs<small>ashby</small></label>
+<label><input type="checkbox" value="lever:farfetch" >Farfetch<small>lever</small></label>
+<label><input type="checkbox" value="greenhouse:fastly" >Fastly<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:figma" >Figma<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:figureai" >Figure<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:firecrawl" >Firecrawl<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:flexport" >Flexport<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:gamma" >Gamma<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:gemini" >Gemini<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:gitlab" >GitLab<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:grafanalabs" >Grafana Labs<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:granola" >Granola<small>ashby</small></label>
 <label><input type="checkbox" value="greenhouse:gusto" >Gusto<small>greenhouse</small></label>
 <label><input type="checkbox" value="ashby:harvey" >Harvey<small>ashby</small></label>
 <label><input type="checkbox" value="greenhouse:instacart" >Instacart<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:isomorphiclabs" >Isomorphic Labs<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:justworks" >Justworks<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:klaviyo" >Klaviyo<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:langchain" >LangChain<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:legora" >Legora<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:lighthouse" >Lighthouse<small>greenhouse</small></label>
 <label><input type="checkbox" value="ashby:linear" checked>Linear<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:llamaindex" >LlamaIndex<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:lovable" >Lovable<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:lyft" >Lyft<small>greenhouse</small></label>
 <label><input type="checkbox" value="lever:matchgroup" >Match Group<small>lever</small></label>
+<label><input type="checkbox" value="ashby:mercor" >Mercor<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:midjourney" >Midjourney<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:modal" >Modal<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:mongodb" >MongoDB<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:motional" >Motional<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:n8n" >n8n<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:neon" >Neon<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:netlify" >Netlify<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:newrelic" >New Relic<small>greenhouse</small></label>
 <label><input type="checkbox" value="ashby:notion" >Notion<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:nuro" >Nuro<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:okta" >Okta<small>greenhouse</small></label>
 <label><input type="checkbox" value="ashby:openai" checked>OpenAI<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:openrouter" >OpenRouter<small>ashby</small></label>
 <label><input type="checkbox" value="lever:palantir" checked>Palantir<small>lever</small></label>
 <label><input type="checkbox" value="ashby:perplexity" >Perplexity<small>ashby</small></label>
-<label><input type="checkbox" value="ashby:posthog" >PostHog<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:persona" >Persona<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:physicalintelligence" >Physical Intelligence<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:pinecone" >Pinecone<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:plaid" >Plaid<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:pylon" >Pylon<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:quora" >Quora<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:railway" >Railway<small>ashby</small></label>
 <label><input type="checkbox" value="ashby:ramp" >Ramp<small>ashby</small></label>
 <label><input type="checkbox" value="greenhouse:reddit" >Reddit<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:render" >Render<small>ashby</small></label>
 <label><input type="checkbox" value="ashby:replit" >Replit<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:resend" >Resend<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:riotgames" >Riot Games<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:robinhood" >Robinhood<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:roblox" >Roblox<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:runway" >Runway<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:samsara" >Samsara<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:scaleai" >Scale AI<small>greenhouse</small></label>
-<label><input type="checkbox" value="lever:spotify" >Spotify<small>lever</small></label>
+<label><input type="checkbox" value="ashby:sierra" >Sierra<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:spacex" >SpaceX<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:stackadapt" >StackAdapt<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:stripe" >Stripe<small>greenhouse</small></label>
 <label><input type="checkbox" value="ashby:supabase" >Supabase<small>ashby</small></label>
+<label><input type="checkbox" value="lever:swile" >Swile<small>lever</small></label>
+<label><input type="checkbox" value="greenhouse:toast" >Toast<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:togetherai" >Together AI<small>greenhouse</small></label>
 <label><input type="checkbox" value="greenhouse:twilio" >Twilio<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:twitch" >Twitch<small>greenhouse</small></label>
 <label><input type="checkbox" value="ashby:vanta" >Vanta<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:vapi" >Vapi<small>ashby</small></label>
 <label><input type="checkbox" value="greenhouse:vercel" checked>Vercel<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:waymo" >Waymo<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:wayve" >Wayve<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:weaviate" >Weaviate<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:webflow" >Webflow<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:workos" >WorkOS<small>ashby</small></label>
 <label><input type="checkbox" value="ashby:writer" >Writer<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:zapier" >Zapier<small>ashby</small></label>
 <label><input type="checkbox" value="lever:zoox" >Zoox<small>lever</small></label></div>
 <p id="count" aria-live="polite"></p>
 <a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/examples/ats-5-boards-20-jobs/changes.synthetic.json">Preview illustrative change records ↗</a>
@@ -71,16 +144,25 @@ function update(){
  const customBoards=options.filter(x=>x.checked).map(x=>x.value);
  const maxItems=Number(el('limit').value),stateStoreName=el('store').value.trim();
  el('count').textContent=customBoards.length+' of '+options.length+' companies selected';
- const ok=customBoards.length && Number.isInteger(maxItems) && maxItems>=1 && maxItems<=1000 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(stateStoreName);
- el('msg').textContent=ok?'':'Select companies, choose 1–1000 changes and enter a lower-case store name using letters, numbers or hyphens.';
+ const ok=customBoards.length && customBoards.length<=15 && Number.isInteger(maxItems) && maxItems>=1 && maxItems<=1000 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(stateStoreName);
+ el('msg').textContent=ok?'':'For this small trial choose 1–15 companies, choose 1–1000 changes and enter a lower-case store name using letters, numbers or hyphens.';
  el('copy').disabled=!ok;
  el('cost').textContent=ok?'$'+(30*(maxItems*0.0015+0.00005)).toFixed(4)+' / 30 days':'—';
- el('json').value=ok?JSON.stringify({preset:'NONE',customBoards,maxItems,includeDescription:false,stateStoreName,onlyNewItems:true,watchChangesOnly:true},null,2):'';
+ el('json').value=ok?JSON.stringify({preset:'NONE',customBoards,maxItems,includeDescription:false,stateStoreName,onlyNewItems:true,watchChangesOnly:true,includePreviousValues:true},null,2):'';
 }
 function filter(){for(const x of options)x.parentElement.style.display=(x.value+' '+x.parentElement.textContent).toLowerCase().includes(el('search').value.trim().toLowerCase())?'':'none'}
 el('search').oninput=filter;
 el('clear').onclick=()=>{options.forEach(x=>x.checked=false);update()};
-el('sample').onclick=()=>{options.forEach(x=>x.checked=x.defaultChecked);el('search').value='';filter();update()};
+const groups={"FIVE_COMPANIES": ["ashby:openai", "greenhouse:anthropic", "greenhouse:vercel", "ashby:linear", "lever:palantir"], "AI_INFRA": ["ashby:anyscale", "ashby:baseten", "ashby:cerebras", "greenhouse:coreweave", "ashby:modal", "ashby:pinecone", "greenhouse:togetherai", "ashby:weaviate"], "AI_APPS": ["ashby:cognition", "ashby:decagon", "ashby:gamma", "ashby:granola", "ashby:harvey", "ashby:legora", "ashby:lovable", "ashby:midjourney", "ashby:runway", "ashby:sierra"], "DEVELOPER_TOOLS": ["ashby:clerk", "ashby:firecrawl", "greenhouse:gitlab", "ashby:langchain", "ashby:n8n", "ashby:supabase", "ashby:railway", "ashby:render", "ashby:resend", "ashby:workos"], "ROBOTICS": ["greenhouse:figureai", "greenhouse:motional", "greenhouse:nuro", "ashby:physicalintelligence", "greenhouse:waymo", "ashby:wayve", "lever:zoox"], "PAYMENTS": ["ashby:airwallex", "greenhouse:affirm", "greenhouse:brex", "greenhouse:chime", "ashby:plaid", "ashby:ramp", "greenhouse:robinhood", "greenhouse:stripe"]};
+function selectGroup(key){
+ if(!Object.hasOwn(groups,key))return;
+ options.forEach(x=>x.checked=groups[key].includes(x.value));
+ el('store').value=key==='FIVE_COMPANIES'?'five-company-watch':key.toLowerCase().replaceAll('_','-')+'-watch';
+ el('search').value='';filter();update();
+}
+el('sample').onclick=()=>selectGroup('FIVE_COMPANIES');
+document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>selectGroup(b.dataset.group));
+selectGroup(new URLSearchParams(location.search).get('group'));
 document.addEventListener('input',update);
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('json').value);el('msg').textContent='Copied. Paste in the Apify JSON editor.'}catch{el('json').select();el('msg').textContent='Press Ctrl+C or ⌘C to copy the selected input.'}};
 update();

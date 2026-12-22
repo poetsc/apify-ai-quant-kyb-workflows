@@ -1,0 +1,9 @@
+{
+  "preset": "PAYMENTS",
+  "maxItems": 20,
+  "includeDescription": false,
+  "onlyNewItems": true,
+  "watchChangesOnly": true,
+  "stateStoreName": "payments-watch",
+  "includePreviousValues": true
+}

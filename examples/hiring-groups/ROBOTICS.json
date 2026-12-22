@@ -1,0 +1,9 @@
+{
+  "preset": "ROBOTICS",
+  "maxItems": 20,
+  "includeDescription": false,
+  "onlyNewItems": true,
+  "watchChangesOnly": true,
+  "stateStoreName": "robotics-watch",
+  "includePreviousValues": true
+}

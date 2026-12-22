@@ -1,0 +1,9 @@
+{
+  "preset": "AI_APPS",
+  "maxItems": 20,
+  "includeDescription": false,
+  "onlyNewItems": true,
+  "watchChangesOnly": true,
+  "stateStoreName": "ai-apps-watch",
+  "includePreviousValues": true
+}

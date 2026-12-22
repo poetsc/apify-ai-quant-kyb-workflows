@@ -7,6 +7,14 @@ Run a small example from the command line or import a workflow into n8n. The two
 | [Five-company hiring watch](https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github&utm_medium=example&utm_campaign=jobs_v2) | [Input](examples/ats-5-boards-20-jobs/input.json) · [20 jobs](examples/ats-5-boards-20-jobs/sample.json) · [Illustrative changes](examples/ats-5-boards-20-jobs/changes.synthetic.json) | [Import n8n](n8n/05-ats-5-boards-20-jobs.json) |
 | [Historical ATP and WTA singles](https://apify.com/poetsc/tennis-results?utm_source=github&utm_medium=example&utm_campaign=singles_v2) | [Input](examples/tennis-history-20-singles/input.json) · [20 results](examples/tennis-history-20-singles/sample.json) · [Coverage](examples/tennis-history-20-singles/coverage.json) | [Import n8n](n8n/06-tennis-history-20-singles.json) |
 
+## Check coverage before running
+
+- [Inspect historical tennis prices by date](https://poetsc.github.io/apify-ai-quant-kyb-workflows/tennis.html) · [Export CSV and migrate existing columns](examples/tennis-board)
+- [Compare AI, engineering and sales listings at 111 employers](https://poetsc.github.io/apify-ai-quant-kyb-workflows/hiring-data.html) · [Choose a starter group](examples/hiring-groups)
+- [Import the AI infrastructure watch](n8n/08-ai-infra-changes.json) to see previous and current field values in an edits array. Connect your Apify header credential, run manually first and check the baseline report. This workflow starts inactive and has no messaging destination. The baseline returns zero job rows. A missing pay figure can mean incomplete data.
+
+Use the same preset, filters, store and comparison settings on successive scans. Enabling previous values on a saved watch creates a separate baseline. Keep the old input to continue an existing comparison.
+
 ## Build a hiring alert
 
 [See the hiring snapshot for OpenAI, Anthropic, Vercel, Linear and Palantir](https://poetsc.github.io/apify-ai-quant-kyb-workflows/hiring-snapshot.html) · [Choose employers and estimate cost](https://poetsc.github.io/apify-ai-quant-kyb-workflows/) · [Import the daily watch](n8n/07-hiring-changes-only.json) · [Open the Actor](https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github&utm_medium=readme&utm_campaign=changes_only)

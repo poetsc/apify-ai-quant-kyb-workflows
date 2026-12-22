@@ -26,6 +26,7 @@ def main():
         payload.update(stateStoreName=options.store, onlyNewItems=True)
     if options.changes_only:
         payload["watchChangesOnly"] = True
+        payload["includePreviousValues"] = True
     token = os.environ.get("APIFY_TOKEN")
     if not token:
         raise SystemExit("Set APIFY_TOKEN in your environment.")

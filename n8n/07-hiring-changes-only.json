@@ -37,7 +37,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"preset\": \"NONE\",\n  \"customBoards\": [\n    \"ashby:openai\",\n    \"greenhouse:anthropic\",\n    \"greenhouse:vercel\",\n    \"ashby:linear\",\n    \"lever:palantir\"\n  ],\n  \"maxItems\": 20,\n  \"includeDescription\": false,\n  \"onlyNewItems\": true,\n  \"watchChangesOnly\": true,\n  \"stateStoreName\": \"five-company-watch\"\n}",
+        "jsonBody": "{\n  \"preset\": \"NONE\",\n  \"customBoards\": [\n    \"ashby:openai\",\n    \"greenhouse:anthropic\",\n    \"greenhouse:vercel\",\n    \"ashby:linear\",\n    \"lever:palantir\"\n  ],\n  \"maxItems\": 20,\n  \"includeDescription\": false,\n  \"onlyNewItems\": true,\n  \"watchChangesOnly\": true,\n  \"stateStoreName\": \"five-company-watch\",\n  \"includePreviousValues\": true\n}",
         "options": {
           "timeout": 215000
         }

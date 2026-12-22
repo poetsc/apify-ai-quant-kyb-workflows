@@ -1,0 +1,9 @@
+{
+  "preset": "AI_INFRA",
+  "maxItems": 20,
+  "includeDescription": false,
+  "onlyNewItems": true,
+  "watchChangesOnly": true,
+  "stateStoreName": "ai-infra-watch",
+  "includePreviousValues": true
+}

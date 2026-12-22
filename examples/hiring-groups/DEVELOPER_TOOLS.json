@@ -1,0 +1,9 @@
+{
+  "preset": "DEVELOPER_TOOLS",
+  "maxItems": 20,
+  "includeDescription": false,
+  "onlyNewItems": true,
+  "watchChangesOnly": true,
+  "stateStoreName": "developer-tools-watch",
+  "includePreviousValues": true
+}

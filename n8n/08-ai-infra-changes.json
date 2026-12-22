@@ -1,0 +1,120 @@
+{
+  "name": "AI infrastructure hiring changes with previous values",
+  "nodes": [
+    {
+      "id": "start",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "run",
+      "name": "Track AI infrastructure jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~ats-tech-jobs-api/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.05"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"preset\": \"AI_INFRA\",\n  \"maxItems\": 20,\n  \"includeDescription\": false,\n  \"onlyNewItems\": true,\n  \"watchChangesOnly\": true,\n  \"stateStoreName\": \"ai-infra-watch\",\n  \"includePreviousValues\": true\n}",
+        "options": {
+          "timeout": 215000
+        }
+      }
+    },
+    {
+      "id": "daily",
+      "name": "Daily at 09 local",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        490
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "edits",
+      "name": "Show previous and current values",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().filter(item=>item.json.changeType && item.json.changeType!=='unchanged').map(({json:r},index)=>({\n json:{...r, edits:(r.changedFields||[]).filter(k=>k!=='closed').map(k=>({\n   field:k, before:r.previousValues?.[k]??null, after:r[k]??null\n })) }\n}));"
+      }
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Track AI infrastructure jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily at 09 local": {
+      "main": [
+        [
+          {
+            "node": "Track AI infrastructure jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Track AI infrastructure jobs": {
+      "main": [
+        [
+          {
+            "node": "Show previous and current values",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
