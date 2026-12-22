@@ -125,14 +125,17 @@ nav,footer,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-cont
 <p id="count" aria-live="polite"></p>
 <a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/examples/ats-5-boards-20-jobs/changes.synthetic.json">Preview illustrative change records ↗</a>
 </div>
-<aside><h2>2. Estimate a daily watch</h2>
-<label>Maximum changes per run <input id="limit" type="number" min="1" max="1000" step="1" value="20"></label>
-<label>State store <input id="store" value="five-company-watch" maxlength="50"></label>
-<output id="cost"></output><p>Upper bound for 30 daily runs. Each start costs $0.00005 plus $0.0015 per delivered change. At 200 changes over 30 runs you pay $0.3015.</p>
+<aside><h2>2. Choose an export</h2>
+<label><input type="radio" name="kind" id="once"> Current openings · one run</label>
+<label><input type="radio" name="kind" id="daily" checked> Changes only · daily estimate</label>
+<label>Maximum rows per run <input id="limit" type="number" min="1" max="1000" step="1" value="20"></label>
+<label id="state">State store <input id="store" value="five-company-watch" maxlength="50"></label>
+<output id="cost"></output><p id="pricing">Upper bound for 30 daily runs. Each start costs $0.00005 plus $0.0015 per delivered change. At 200 changes over 30 runs you pay $0.3015.</p>
 <textarea id="json" rows="8" readonly aria-label="Apify input"></textarea>
-<div class="controls"><button id="copy">Copy JSON</button><a class="launch" href="https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github_pages&amp;utm_medium=watchlist&amp;utm_campaign=changes_only">Open in Apify ↗</a></div>
+<div class="controls"><button id="copy">Copy JSON</button><a id="launch" class="launch" href="https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github_pages&amp;utm_medium=watchlist&amp;utm_campaign=changes_only">Open in Apify ↗</a></div>
 <span id="msg" role="status"></span></aside></main>
-<section><h2>3. Start once, then schedule</h2>
+<section><h2>3. Run a sample</h2>
+<p>For current openings, start with 20 rows and a $0.05 budget. Inspect the sample, then raise the limit and your budget only if you need more. A single export of 1,000 jobs costs $1.50005. The input limits output rows and cannot guarantee a complete inventory.</p><h2>For a daily watch</h2>
 <p>Paste your JSON in the Actor input. Set a run budget of $0.05 for the default 20 changes. The first complete scan saves a baseline with zero job events. Check <code>RUN_REPORT.baseline.tracked</code> and the board coverage before scheduling.</p>
 <p>Run daily with the same settings and one active run per store. Two complete scans must miss a role before a closure is reported. A capped run can leave changes for the next scan. Use a separate store for each watchlist.</p>
 <p>This builder runs in your browser. No credentials, account or payment are required to configure a watchlist. Running the Actor requires an Apify account and available credits.</p></section>
@@ -144,11 +147,17 @@ function update(){
  const customBoards=options.filter(x=>x.checked).map(x=>x.value);
  const maxItems=Number(el('limit').value),stateStoreName=el('store').value.trim();
  el('count').textContent=customBoards.length+' of '+options.length+' companies selected';
- const ok=customBoards.length && customBoards.length<=15 && Number.isInteger(maxItems) && maxItems>=1 && maxItems<=1000 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(stateStoreName);
+ const once=el('once').checked;
+ el('state').hidden=once;
+ el('state').style.display=once?'none':'block';
+ el('launch').href='https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github_pages&utm_medium=watchlist&utm_campaign='+(once?'jobs_export_v22':'changes_only');
+ const ok=customBoards.length && customBoards.length<=15 && Number.isInteger(maxItems) && maxItems>=1 && maxItems<=1000 && (once||/^[a-z0-9]+(-[a-z0-9]+)*$/.test(stateStoreName));
  el('msg').textContent=ok?'':'For this small trial choose 1–15 companies, choose 1–1000 changes and enter a lower-case store name using letters, numbers or hyphens.';
  el('copy').disabled=!ok;
- el('cost').textContent=ok?'$'+(30*(maxItems*0.0015+0.00005)).toFixed(4)+' / 30 days':'—';
- el('json').value=ok?JSON.stringify({preset:'NONE',customBoards,maxItems,includeDescription:false,stateStoreName,onlyNewItems:true,watchChangesOnly:true,includePreviousValues:true},null,2):'';
+ const price=maxItems*0.0015+0.00005;
+ el('cost').textContent=ok?'$'+(once?price:30*price).toFixed(5)+(once?' / run':' / 30 days'):'—';
+ el('pricing').textContent=once?'Maximum event charges for one run at $0.0015 per delivered job plus $0.00005 to start. No store or schedule needed.':'Upper bound for 30 daily runs. Each start costs $0.00005 plus $0.0015 per delivered change. At 200 changes over 30 runs you pay $0.3015.';
+ el('json').value=ok?JSON.stringify({preset:'NONE',customBoards,maxItems,includeDescription:false,...(once?{}:{stateStoreName,onlyNewItems:true,watchChangesOnly:true,includePreviousValues:true})},null,2):'';
 }
 function filter(){for(const x of options)x.parentElement.style.display=(x.value+' '+x.parentElement.textContent).toLowerCase().includes(el('search').value.trim().toLowerCase())?'':'none'}
 el('search').oninput=filter;
@@ -162,7 +171,9 @@ function selectGroup(key){
 }
 el('sample').onclick=()=>selectGroup('FIVE_COMPANIES');
 document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>selectGroup(b.dataset.group));
-selectGroup(new URLSearchParams(location.search).get('group'));
+const query=new URLSearchParams(location.search);
+if(query.get('export')==='once')el('once').checked=true;
+selectGroup(query.get('group'));
 document.addEventListener('input',update);
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('json').value);el('msg').textContent='Copied. Paste in the Apify JSON editor.'}catch{el('json').select();el('msg').textContent='Press Ctrl+C or ⌘C to copy the selected input.'}};
 update();
