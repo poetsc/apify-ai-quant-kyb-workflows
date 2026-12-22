@@ -7,6 +7,12 @@ Run a small example from the command line or import a workflow into n8n. The two
 | [Five-company hiring watch](https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github&utm_medium=example&utm_campaign=jobs_v2) | [Input](examples/ats-5-boards-20-jobs/input.json) · [20 jobs](examples/ats-5-boards-20-jobs/sample.json) · [Illustrative changes](examples/ats-5-boards-20-jobs/changes.synthetic.json) | [Import n8n](n8n/05-ats-5-boards-20-jobs.json) |
 | [Historical ATP and WTA singles](https://apify.com/poetsc/tennis-results?utm_source=github&utm_medium=example&utm_campaign=singles_v2) | [Input](examples/tennis-history-20-singles/input.json) · [20 results](examples/tennis-history-20-singles/sample.json) · [Coverage](examples/tennis-history-20-singles/coverage.json) | [Import n8n](n8n/06-tennis-history-20-singles.json) |
 
+## Build a hiring alert
+
+[Choose employers and estimate cost](https://poetsc.github.io/apify-ai-quant-kyb-workflows/) · [Import the daily watch](n8n/07-hiring-changes-only.json) · [Open the Actor](https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github&utm_medium=readme&utm_campaign=changes_only)
+
+Import 07, set Header Auth, and use the manual trigger once. Verify the initial count in RUN_REPORT. A successful baseline returns an empty dataset and incurs only the Actor start fee. Keep the state store and filters the same. Connect the HTTP response to your destination, confirm your n8n timezone and enable the schedule when ready. It runs at 09:00. The example limits each invocation to $0.05 and 20 rows. A salary or title edit is a change. A job must be missing from two complete scans before it is marked closed. An initially tracked role may have only identifying fields in its closure notice.
+
 ## Python
 
 Provide an Apify API token in the local environment as APIFY_TOKEN. The [sample runner](scripts/python/run_sample.py) uses the Python 3 standard library.

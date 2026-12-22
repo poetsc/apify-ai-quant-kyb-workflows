@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company job alerts for Greenhouse, Ashby, Lever &amp; SmartRecruiters</title>
+<meta name="description" content="Build a custom hiring watchlist. Track new jobs, salary edits, closures and reopenings with an Apify input or a daily n8n workflow. Estimate your cost before running.">
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px 5vw 70px;max-width:1280px;font:16px/1.55 system-ui,sans-serif;color:#122f32;background:#f7f8f4}
+nav,footer,.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}nav{padding-bottom:24px;border-bottom:1px solid #cad5ce}a{color:#046857;text-underline-offset:4px}nav strong{letter-spacing:.12em;font-size:14px}h1{font:normal clamp(42px,6.2vw,84px)/1.04 Georgia,serif;letter-spacing:-.045em;max-width:850px;margin:44px 0 22px}p{max-width:760px}header p{font-size:19px;margin-bottom:40px}main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:26px}h2{font-size:19px;margin:0 0 16px}button,.launch{display:inline-block;border-radius:6px;border:1px solid #9fb8b1;background:white;color:inherit;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}button:hover{background:#d1f8de}input{accent-color:#066353;font:inherit;border-radius:5px;border:1px solid #a8b8b4;padding:6px;max-width:100%}input[type=checkbox]{margin-right:9px;width:16px;height:16px}#boards{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #d0dcd6;max-height:445px;overflow:auto}label{cursor:pointer}#boards label{display:flex;align-items:center;font-size:14px;padding:13px 8px;border-bottom:1px solid #d0dcd6}#boards label:has(:checked){background:#dcf5e3}small{color:#4d696a;font-size:12px;margin-left:auto}aside{border-radius:12px;background:#123538;color:white;padding:24px}aside p{font-size:14px;color:#d0e0da}aside label{display:block;font-size:14px;margin-bottom:12px}aside input{background:#f2f7f2;color:#143332}output{color:#aff8c3;font-size:28px;font-variant-numeric:tabular-nums}textarea{display:block;border-radius:6px;margin:14px 0;width:100%;background:#0b282c;color:#e7f8ed;border:1px solid #446363;padding:12px;font:13px/1.45 monospace}#copy{color:#103431}.launch{background:#adf5bd;color:#093a31}section{margin:36px 0}footer{border-top:1px solid #cad5ce;padding-top:20px}#msg{display:block;color:#c2fac9;font-size:14px;margin-top:10px}button:disabled{opacity:.6}
+@media(max-width:940px){main{grid-template-columns:1fr}}@media(max-width:590px){#boards{grid-template-columns:1fr}.controls{justify-content:flex-start}aside{padding:16px}header p{font-size:16px}}
+</style>
+<nav><strong>POETSC / HIRING WATCH</strong><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/n8n/07-hiring-changes-only.json">Daily n8n workflow ↗</a></nav>
+<header><h1>Which companies are hiring?</h1><p>Pick employers across Greenhouse, Ashby, Lever and SmartRecruiters. Track new roles, salary edits, closures and reopenings without exporting the entire backlog.</p></header>
+<main><div><h2>1. Choose your companies</h2><div class="controls"><input id="search" aria-label="Filter companies" placeholder="Find a company or ATS"><button id="sample">Reset to five</button><button id="clear">Clear</button></div>
+<div id="boards"><label><input type="checkbox" value="greenhouse:affirm" >Affirm<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:airtable" >Airtable<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:anthropic" checked>Anthropic<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:brex" >Brex<small>greenhouse</small></label>
+<label><input type="checkbox" value="smartrecruiters:Canva" >Canva<small>smartrecruiters</small></label>
+<label><input type="checkbox" value="greenhouse:chime" >Chime<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:cloudflare" >Cloudflare<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:cohere" >Cohere<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:coinbase" >Coinbase<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:databricks" >Databricks<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:datadog" >Datadog<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:discord" >Discord<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:dropbox" >Dropbox<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:elevenlabs" >ElevenLabs<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:figma" >Figma<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:gusto" >Gusto<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:harvey" >Harvey<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:instacart" >Instacart<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:linear" checked>Linear<small>ashby</small></label>
+<label><input type="checkbox" value="lever:matchgroup" >Match Group<small>lever</small></label>
+<label><input type="checkbox" value="ashby:notion" >Notion<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:okta" >Okta<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:openai" checked>OpenAI<small>ashby</small></label>
+<label><input type="checkbox" value="lever:palantir" checked>Palantir<small>lever</small></label>
+<label><input type="checkbox" value="ashby:perplexity" >Perplexity<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:posthog" >PostHog<small>ashby</small></label>
+<label><input type="checkbox" value="ashby:ramp" >Ramp<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:reddit" >Reddit<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:replit" >Replit<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:robinhood" >Robinhood<small>greenhouse</small></label>
+<label><input type="checkbox" value="greenhouse:scaleai" >Scale AI<small>greenhouse</small></label>
+<label><input type="checkbox" value="lever:spotify" >Spotify<small>lever</small></label>
+<label><input type="checkbox" value="greenhouse:stripe" >Stripe<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:supabase" >Supabase<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:twilio" >Twilio<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:vanta" >Vanta<small>ashby</small></label>
+<label><input type="checkbox" value="greenhouse:vercel" checked>Vercel<small>greenhouse</small></label>
+<label><input type="checkbox" value="ashby:writer" >Writer<small>ashby</small></label>
+<label><input type="checkbox" value="lever:zoox" >Zoox<small>lever</small></label></div>
+<p id="count" aria-live="polite"></p>
+<a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/examples/ats-5-boards-20-jobs/changes.synthetic.json">Preview illustrative change records ↗</a>
+</div>
+<aside><h2>2. Estimate a daily watch</h2>
+<label>Maximum changes per run <input id="limit" type="number" min="1" max="1000" step="1" value="20"></label>
+<label>State store <input id="store" value="five-company-watch" maxlength="50"></label>
+<output id="cost"></output><p>Upper bound for 30 daily runs. Each start costs $0.00005 plus $0.0015 per delivered change. At 200 changes over 30 runs you pay $0.3015.</p>
+<textarea id="json" rows="8" readonly aria-label="Apify input"></textarea>
+<div class="controls"><button id="copy">Copy JSON</button><a class="launch" href="https://apify.com/poetsc/ats-tech-jobs-api?utm_source=github_pages&amp;utm_medium=watchlist&amp;utm_campaign=changes_only">Open in Apify ↗</a></div>
+<span id="msg" role="status"></span></aside></main>
+<section><h2>3. Start once, then schedule</h2>
+<p>Paste your JSON in the Actor input. Set a run budget of $0.05 for the default 20 changes. The first complete scan saves a baseline with zero job events. Check <code>RUN_REPORT.baseline.tracked</code> and the board coverage before scheduling.</p>
+<p>Run daily with the same settings and one active run per store. Two complete scans must miss a role before a closure is reported. A capped run can leave changes for the next scan. Use a separate store for each watchlist.</p>
+<p>This builder runs in your browser. No credentials, account or payment are required to configure a watchlist. Running the Actor requires an Apify account and available credits.</p></section>
+<footer><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows">Setup guide &amp; Python examples</a><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/blob/main/examples/ats-5-boards-20-jobs/sample.json">See 20 sample jobs</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+const options=Array.from(el('boards').querySelectorAll('input'));
+function update(){
+ const customBoards=options.filter(x=>x.checked).map(x=>x.value);
+ const maxItems=Number(el('limit').value),stateStoreName=el('store').value.trim();
+ el('count').textContent=customBoards.length+' of '+options.length+' companies selected';
+ const ok=customBoards.length && Number.isInteger(maxItems) && maxItems>=1 && maxItems<=1000 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(stateStoreName);
+ el('msg').textContent=ok?'':'Select companies, choose 1–1000 changes and enter a lower-case store name using letters, numbers or hyphens.';
+ el('copy').disabled=!ok;
+ el('cost').textContent=ok?'$'+(30*(maxItems*0.0015+0.00005)).toFixed(4)+' / 30 days':'—';
+ el('json').value=ok?JSON.stringify({preset:'NONE',customBoards,maxItems,includeDescription:false,stateStoreName,onlyNewItems:true,watchChangesOnly:true},null,2):'';
+}
+function filter(){for(const x of options)x.parentElement.style.display=(x.value+' '+x.parentElement.textContent).toLowerCase().includes(el('search').value.trim().toLowerCase())?'':'none'}
+el('search').oninput=filter;
+el('clear').onclick=()=>{options.forEach(x=>x.checked=false);update()};
+el('sample').onclick=()=>{options.forEach(x=>x.checked=x.defaultChecked);el('search').value='';filter();update()};
+document.addEventListener('input',update);
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('json').value);el('msg').textContent='Copied. Paste in the Apify JSON editor.'}catch{el('json').select();el('msg').textContent='Press Ctrl+C or ⌘C to copy the selected input.'}};
+update();
+</script></html>
