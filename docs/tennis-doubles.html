@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennis doubles results &amp; schedule to CSV | ATP and WTA</title>
+<meta name="description" content="Build an Apify input for ATP and WTA doubles scores, fixtures and available quotes. Convert tennis JSON into a spreadsheet with one column per player for free.">
+<link rel="canonical" href="https://poetsc.github.io/apify-ai-quant-kyb-workflows/tennis-doubles.html">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1170px;padding:25px 5% 60px;color:#103133;background:#f7f8f4;font:16px/1.55 system-ui,sans-serif}
+a{color:#065f50;text-underline-offset:4px}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav,footer{padding:15px 0;border-bottom:1px solid #c4d3ca;font-size:14px}nav strong{letter-spacing:.11em}
+h1{font:normal clamp(37px,5.8vw,70px)/1.07 Georgia,serif;letter-spacing:-.04em;margin:36px 0 14px}header p{font-size:18px;max-width:735px;margin:0 0 28px}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px}h2{font-size:21px;margin:0 0 12px}label{display:block;font-weight:600;font-size:14px;margin-top:12px}
+select,input,button,.button{font:inherit;color:inherit;max-width:100%;min-width:0;border:1px solid #91aaa4;background:white;border-radius:6px;padding:10px}
+select,input[type=date]{width:100%;display:block;margin-top:6px}input[type=checkbox]{accent-color:#065f50}
+.row label{flex:1;min-width:123px}button,.button{display:inline-block;text-decoration:none;font-weight:650;font-size:14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}aside{border-radius:12px;background:#103538;color:#fff;padding:24px}aside p{color:#d2e3df;font-size:14px}output{font:normal 38px/1.1 Georgia,serif;color:#b3f8c9}
+textarea{width:100%;resize:vertical;background:#0a2628;color:#e1f8ec;border:1px solid #496968;border-radius:6px;font:14px/1.4 monospace;padding:12px;display:block;margin:12px 0}
+aside button{color:#103538}.button{background:#b3f8c9;color:#103538}section{margin:36px 0;border-top:1px solid #c4d3ca;padding-top:24px}
+small,#filemsg{display:block;margin-top:12px;color:#446361}#filemsg{overflow-wrap:anywhere}#hint{min-height:24px;margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;border-bottom:1px solid #d2ddd6;padding:10px 6px}td:last-child,th:last-child{text-align:right}
+@media(max-width:760px){main{grid-template-columns:1fr}aside{padding:18px}table{font-size:13px}.row label{min-width:120px}}
+</style></head>
+<body>
+<nav><strong>POETSC / TENNIS</strong><a href="tennis.html">Historical singles &amp; closing odds ↗</a></nav>
+<header><h1>Tennis doubles to CSV</h1><p>Export ATP and WTA doubles scores or upcoming fixtures. Split each pair into two player columns with the <a href="#csv">free CSV converter</a>.</p></header>
+<main>
+<form id="builder">
+<h2>1. Choose your matches</h2>
+<label>Export<select id="mode">
+<option value="trial">Sample · Sep 24, 2026 doubles results</option>
+<option value="daily">Yesterday’s doubles results</option>
+<option value="fixture">Today’s published schedule</option>
+<option value="past">Results by date</option>
+<option value="future">Schedule by date</option>
+</select></label>
+<div id="range" hidden><div class="row"><label>First day<input type="date" id="start" min="2021-01-01"></label><label>Last day<input type="date" id="end" min="2021-01-01"></label></div></div>
+<label>Events<select id="events"><option value="both">Men’s and women’s doubles</option><option value="men">Men’s doubles</option><option value="women">Women’s doubles</option><option value="all">Doubles and singles</option></select></label>
+<label>Maximum matches<select id="cap"><option>20</option><option>100</option><option>500</option><option>1000</option></select></label>
+<label><input id="quoted" type="checkbox"> Only matches with two quoted prices</label>
+<small id="note"></small>
+<p>Dates use the day displayed on the match board. Its time zone is unverified. Quotes have no verified closing time. No fixtures or qualifying matches may be available.</p>
+</form>
+<aside>
+<h2>2. Review the run</h2>
+<output id="cost" aria-live="polite"></output>
+<p>Maximum at the listed event price of $0.002 per saved match plus $0.00005 per start, even for an empty result. Review your budget on Apify.</p>
+<textarea id="input" readonly rows="10" aria-label="Apify JSON input" spellcheck="false"></textarea>
+<div class="row"><button id="copy">Copy JSON</button><a class="button" id="launch" href="https://apify.com/poetsc/tennis-results?utm_source=github_pages&amp;utm_medium=tool&amp;utm_campaign=doubles_trial" target="_blank" rel="noopener">Open on Apify ↗</a></div>
+<p id="hint" role="status"></p>
+</aside>
+</main>
+<section id="csv">
+<h2>3. Convert a JSON export to CSV</h2>
+<p>Download the dataset from Apify as a JSON array. Choose it below to split team names, preserve scores and separate board quotes from closing odds. Your file stays in this browser.</p>
+<div class="row"><input type="file" accept=".json,application/json" aria-label="Tennis JSON file" id="file"><button type="button" id="download" disabled>Download CSV</button></div>
+<span id="filemsg" role="status">Up to 10 MB. Player names keep their original abbreviations. Unrecognized pairs stay in the original team fields.</span>
+</section>
+<section><h2>What two test exports returned</h2>
+<table><thead><tr><th>2026 sample</th><th>Matches</th><th>Quote pairs</th></tr></thead><tbody>
+<tr><td>Sep 24 · Men’s doubles</td><td>10</td><td>10</td></tr>
+<tr><td>Sep 24 · Women’s doubles</td><td>10</td><td>10</td></tr>
+<tr><td>Dec 23 · Singles schedule</td><td>20</td><td>6</td></tr></tbody></table>
+<small>Each test was capped at 20 rows. Coverage varies by tournament and date. The September results include both doubles events in one run. The December example used the singles schedule only.</small>
+</section>
+<footer><a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows/tree/main/examples/tennis-board">Sample files &amp; field guide</a><a href="https://www.tennisexplorer.net/">Match board source</a></footer>
+<script src="tennis-doubles.js"></script></body></html>

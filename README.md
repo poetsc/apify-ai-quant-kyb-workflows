@@ -21,6 +21,7 @@ Run a small example from the command line or import a workflow into n8n. The two
 
 ## Check coverage before running
 
+- [Build a doubles or schedule export and convert tennis JSON to CSV](https://poetsc.github.io/apify-ai-quant-kyb-workflows/tennis-doubles.html)
 - [Inspect historical tennis prices by date](https://poetsc.github.io/apify-ai-quant-kyb-workflows/tennis.html) · [Export CSV and migrate existing columns](examples/tennis-board)
 - [Compare AI, engineering and sales listings at 111 employers](https://poetsc.github.io/apify-ai-quant-kyb-workflows/hiring-data.html) · [Choose a starter group](examples/hiring-groups)
 - [Import the AI infrastructure watch](n8n/08-ai-infra-changes.json) to see previous and current field values in an edits array. Connect your Apify header credential, run manually first and check the baseline report. This workflow starts inactive and has no messaging destination. The baseline returns zero job rows. A missing pay figure can mean incomplete data.

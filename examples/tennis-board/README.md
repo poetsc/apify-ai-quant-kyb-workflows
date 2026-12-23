@@ -1,5 +1,7 @@
 # Tennis input examples
 
+[Choose doubles and schedule dates or split team names into CSV columns](https://poetsc.github.io/apify-ai-quant-kyb-workflows/tennis-doubles.html)
+
 The [first-run example](../tennis-history-20-singles/input.json) uses October 1, 2026. All 20 results in the saved sample have scores, winners and closing prices. One score is partial due to retirement. Filter archive rows by `scoreStatus=parsed` for complete scores. The CSV also preserves `retired`, `walkover` and `defaulted` when supplied. In the Apify form select Match results for yesterday or Upcoming schedule for today. Leave both dates empty for those rolling tasks.
 
 When a recent archive day is missing, basic singles requests can use the same date on the board. The board's local date may differ from UTC. Set `fillEmptyDays=false` for archive-only data. Use `oddsFilter=closing` when an estimated or untimed price is unsuitable.
