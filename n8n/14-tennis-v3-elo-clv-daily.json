@@ -1,0 +1,103 @@
+{
+  "name": "Daily ATP & WTA Tennis Closing Odds + Zero-Leakage Elo Quant Pipeline",
+  "nodes": [
+    {
+      "id": "note-1",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        120
+      ],
+      "parameters": {
+        "width": 420,
+        "height": 220,
+        "content": "## Tennis Closing Odds & Elo Pipeline\n1. Create an HTTP Header Auth credential: `Authorization: Bearer YOUR_APIFY_TOKEN`.\n2. Runs daily at 09:00 UTC pulling yesterday ATP/WTA singles with Pinnacle closing odds & pre-match Elo.\n3. Connect **Format Summary** to Google Sheets, Postgres, or Slack.\nActor: https://apify.com/poetsc/tennis-results"
+      }
+    },
+    {
+      "id": "trigger-1",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        400
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "http-1",
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~tennis-results/run-sync-get-dataset-items?maxTotalChargeUsd=0.25",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"results\",\n  \"tours\": [\n    \"atp-single\",\n    \"wta-single\"\n  ],\n  \"oddsFilter\": \"closing\",\n  \"includeQuantFeatures\": true,\n  \"stateStoreName\": \"n8n-tennis-daily\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 100\n}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "code-1",
+      "name": "Format Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        400
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { count: items.length, generatedAt: new Date().toISOString(), sample: items.slice(0, 10), allItems: items } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Format Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

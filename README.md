@@ -54,6 +54,19 @@ Import a JSON file from [n8n](n8n). Choose an HTTP Header Auth credential for ea
 - 02 accepts a protected CRM webhook. Set a separate inbound Header Auth credential. Provide companyName and optional country, registrationId, lei and vatNumber. Candidate lists do not establish identity. A VIES result does not prove ownership.
 - 03 screens markets and keeps 13F changes only when the comparison is available. Verify accession numbers and report dates before interpreting changes.
 - 04 is disabled and requires a private ETL Actor. It cannot be run with the public examples alone.
+- **v3.0 Flagship Pipelines (with Standby MCP & 6-tier PPE volume discounts)**:
+  - [14 · Daily ATP/WTA Closing Odds + Zero-Leakage Elo](n8n/14-tennis-v3-elo-clv-daily.json) (`poetsc/tennis-results` v3.0 — Pinnacle closing odds, Power-devig, prior-date Surface Elo & official ATP/WTA rankings)
+  - [15 · B2B Competitor Executive & Sales Hiring Signals](n8n/15-ats-v3-domains-hiring-signals.json) (`poetsc/ats-tech-jobs-api` v3.0 — 9 ATS platforms, `companyDomains` auto-discovery & 9 hiring intent tags)
+  - [16 · Brand & Competitor Google News Monitor (>100 Articles)](n8n/16-google-news-v3-100plus-digest.json) (`poetsc/google-news-rss-api` v3.0 — date-window slicing + decoded publisher URLs)
+  - [17 · US Options Dealer Net GEX & Unusual Options Activity Scanner](n8n/17-options-v3-gex-uoa-scanner.json) (`poetsc/yahoo-finance-options-api` v3.0 — Black-Scholes Greeks, Net GEX, Gamma Flip, 25D IV Skew & UOA)
+  - [18 · Weekly Technical SEO & 2026 GEO/AEO (`llms.txt` + AI Bots) Auditor](n8n/18-seo-geo-v3-llms-txt-audit.json) (`poetsc/seo-geo-markdown-crawler` v3.0 — 256MB zero-browser RAG Markdown & 9 AI crawler `robots.txt` matrix)
+
+### Public Kaggle Benchmark Datasets
+
+Inspect real multi-hundred/thousand row outputs directly on Kaggle before running the live APIs:
+- [ATP & WTA Tennis Results, Pinnacle Odds & Elo 2026 (2,500 matches)](https://www.kaggle.com/datasets/prismresume/atp-and-wta-tennis-results-pinnacle-odds-and-elo-2026)
+- [Live AI & High-Growth Tech Hiring Signals 2026 (14 AI leaders, 600 roles)](https://www.kaggle.com/datasets/prismresume/live-ai-and-high-growth-tech-hiring-signals-2026)
+- [US Equity & ETF Options Chain, Greeks, GEX & UOA (500 live contracts)](https://www.kaggle.com/datasets/prismresume/us-equity-and-etf-options-chain-greeks-gex-and-uoa)
 
 [Agent configuration](mcp/claude-desktop-config.json) · [Prompts](mcp/agent-prompts.md) · [Python scripts](scripts/python) · [Node example](scripts/node)
 

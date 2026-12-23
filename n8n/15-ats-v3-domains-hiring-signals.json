@@ -1,0 +1,103 @@
+{
+  "name": "B2B Competitor Executive & Sales Hiring Signals Monitor (9 ATS Platforms)",
+  "nodes": [
+    {
+      "id": "note-1",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        120
+      ],
+      "parameters": {
+        "width": 420,
+        "height": 220,
+        "content": "## Competitor Hiring Intent Alerts\n1. Add HTTP Header Auth (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Replace `companyDomains` with your target accounts/competitors (auto-detects Greenhouse, Ashby, Lever, Workday, Personio, etc.).\n3. First run sets silent baseline; daily runs emit only new Executive/Sales/AI roles.\nActor: https://apify.com/poetsc/ats-tech-jobs-api"
+      }
+    },
+    {
+      "id": "trigger-1",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        400
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "http-1",
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~ats-tech-jobs-api/run-sync-get-dataset-items?maxTotalChargeUsd=0.25",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"preset\": \"NONE\",\n  \"companyDomains\": [\n    \"stripe.com\",\n    \"openai.com\",\n    \"anthropic.com\",\n    \"anduril.com\",\n    \"linear.app\"\n  ],\n  \"signalFilter\": [\n    \"EXECUTIVE_HIRE\",\n    \"SALES_EXPANSION\",\n    \"AI_ML_BUILD\"\n  ],\n  \"includeDescription\": false,\n  \"stateStoreName\": \"n8n-hiring-signals\",\n  \"onlyNewItems\": true,\n  \"watchChangesOnly\": true,\n  \"includePreviousValues\": true,\n  \"maxItems\": 100\n}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "code-1",
+      "name": "Format Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        400
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { count: items.length, generatedAt: new Date().toISOString(), sample: items.slice(0, 10), allItems: items } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Format Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

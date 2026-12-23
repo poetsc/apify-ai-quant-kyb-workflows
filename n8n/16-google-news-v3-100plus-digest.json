@@ -1,0 +1,103 @@
+{
+  "name": "Brand & Competitor Google News Monitor (>100 Articles + Real Publisher URLs)",
+  "nodes": [
+    {
+      "id": "note-1",
+      "name": "Setup Guide",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        120
+      ],
+      "parameters": {
+        "width": 420,
+        "height": 220,
+        "content": "## Google News Daily Brand Digest\n1. Add HTTP Header Auth (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Customize `queries` to your brand, competitors, or stock tickers.\n3. Returns deduplicated headlines, sentiment, and decoded real publisher URLs.\nActor: https://apify.com/poetsc/google-news-rss-api"
+      }
+    },
+    {
+      "id": "trigger-1",
+      "name": "Daily Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        180,
+        400
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "http-1",
+      "name": "Run Apify Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        400
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/poetsc~google-news-rss-api/run-sync-get-dataset-items?maxTotalChargeUsd=0.25",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"mode\": \"google_news_search\",\n  \"queries\": [\n    \"OpenAI\",\n    \"Anthropic\",\n    \"Stripe\"\n  ],\n  \"timeRange\": \"1d\",\n  \"decodeUrls\": true,\n  \"balanceQueries\": true,\n  \"uniqueHeadlines\": true,\n  \"stateStoreName\": \"n8n-brand-news\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 60\n}",
+        "options": {
+          "timeout": 120000
+        }
+      }
+    },
+    {
+      "id": "code-1",
+      "name": "Format Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        400
+      ],
+      "parameters": {
+        "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { count: items.length, generatedAt: new Date().toISOString(), sample: items.slice(0, 10), allItems: items } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Daily Schedule": {
+      "main": [
+        [
+          {
+            "node": "Run Apify Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Apify Actor": {
+      "main": [
+        [
+          {
+            "node": "Format Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
