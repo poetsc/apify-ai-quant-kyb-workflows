@@ -61,6 +61,46 @@ Import a JSON file from [n8n](n8n). Choose an HTTP Header Auth credential for ea
   - [17 · US Options Dealer Net GEX & Unusual Options Activity Scanner](n8n/17-options-v3-gex-uoa-scanner.json) (`poetsc/yahoo-finance-options-api` v3.0 — Black-Scholes Greeks, Net GEX, Gamma Flip, 25D IV Skew & UOA)
   - [18 · Weekly Technical SEO & 2026 GEO/AEO (`llms.txt` + AI Bots) Auditor](n8n/18-seo-geo-v3-llms-txt-audit.json) (`poetsc/seo-geo-markdown-crawler` v3.0 — 256MB zero-browser RAG Markdown & 9 AI crawler `robots.txt` matrix)
 
+### Model Context Protocol (MCP) Server
+
+Run the zero-dependency MIT stdio MCP server (`mcp-server/index.mjs`) in Claude Desktop, Cursor, Windsurf, or any MCP client to expose **8 live zero-proxy data tools** backed by Apify Standby endpoints:
+
+| MCP Tool | Live Data Source |
+|---|---|
+| `get_tennis_results_elo` | ATP/WTA results, Pinnacle closing odds, Power-devigged fair probabilities, CLV steam, zero-leakage Surface Elo & official rankings |
+| `search_ats_hiring_signals` | 9 employer ATS platforms (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, BreezyHR, Personio, Workday CXS), `companyDomains` auto-discovery & B2B hiring intent signals |
+| `get_options_greeks_gex` | Live US options chains, Black-Scholes Greeks, Dealer Net GEX, Gamma Flip Strike, 25D IV Skew, Max Pain & UOA |
+| `get_prediction_markets_orderbook` | Polymarket & Kalshi odds + live Polymarket CLOB orderbook depth & $1k slippage |
+| `audit_seo_geo_llms_txt` | Zero-browser Technical SEO (0-100), `/llms.txt` & 9 AI bot `robots.txt` policies + RAG Markdown chunks |
+| `verify_eu_company_kyb_vat` | GLEIF LEI, France SIRENE, UK Companies House, Norway/Finland/Poland registries & EU VIES VAT |
+| `screen_stocks_sec_13f` | Liquid NYSE/NASDAQ/AMEX screeners, CUSIP-aggregated SEC 13F diffs (`EXITED_POSITION`) & SEC XBRL 10-K financials |
+| `search_google_news_decoded` | >100 article Google News date slicing + decoded real publisher URLs |
+
+#### Claude Desktop / Cursor Configuration
+
+```json
+{
+  "mcpServers": {
+    "poetsc-quant-hiring-seo": {
+      "command": "npx",
+      "args": ["-y", "github:poetsc/apify-ai-quant-kyb-workflows"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+Or run locally / via Docker (`Dockerfile`, `glama.json`, and `smithery.yaml` included):
+
+```sh
+git clone https://github.com/poetsc/apify-ai-quant-kyb-workflows.git
+cd apify-ai-quant-kyb-workflows
+npm test
+APIFY_TOKEN=YOUR_APIFY_TOKEN node mcp-server/index.mjs
+```
+
 ### Public Kaggle Benchmark Datasets
 
 Inspect real multi-hundred/thousand row outputs directly on Kaggle before running the live APIs:

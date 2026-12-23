@@ -1,0 +1,19 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - apifyToken
+    properties:
+      apifyToken:
+        type: string
+        title: Apify API Token
+        description: Your Apify API token (https://console.apify.com/settings/integrations) used to invoke Standby data endpoints.
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['mcp-server/index.mjs'],
+      env: {
+        APIFY_TOKEN: config.apifyToken
+      }
+    })
