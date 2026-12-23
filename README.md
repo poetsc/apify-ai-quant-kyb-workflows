@@ -63,6 +63,10 @@ Import a JSON file from [n8n](n8n). Choose an HTTP Header Auth credential for ea
 
 ### Model Context Protocol (MCP) Server
 
+[![Poetsc Quant, Hiring & SEO MCP Server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows/badges/score.svg)](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows)
+
+Browse the server's 8 tools, check its quality score, or test it online with [MCP Inspector on Glama](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows).
+
 Run the zero-dependency MIT stdio MCP server (`mcp-server/index.mjs`) in Claude Desktop, Cursor, Windsurf, or any MCP client to expose **8 live zero-proxy data tools** backed by Apify Standby endpoints:
 
 | MCP Tool | Live Data Source |
