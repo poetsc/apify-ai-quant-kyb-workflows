@@ -7,7 +7,8 @@ columns = """matchId legacyMatchId sourceMatchId date dateBasis time startUtc to
 tournament surface player1 player2 winner score sets status finished agreement
 oddsPlayer1 oddsPlayer2 openingOddsPlayer1 openingOddsPlayer2 quoteOddsPlayer1
 quoteOddsPlayer2 availableOddsType oddsSource closingOrigin quoteSource quoteSourceUrl quoteMatchBasis quoteVenueVerified
-comparedMatchId comparedSourceUrl source sourceTitle sourceUrl license modifications""".split()
+comparedMatchId comparedSourceUrl source sourceTitle sourceUrl license modifications
+scoreStatus retired walkover defaulted""".split()
 
 
 def convert(rows, stream):
