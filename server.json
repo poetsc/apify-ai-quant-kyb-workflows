@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.poetsc/quant-hiring-seo-mcp",
   "title": "Poetsc Market, Company & Quant Intelligence MCP Server",
-  "description": "17 read-only live data tools for Company KYB, 9-ATS Hiring, SEO/llms.txt, News, Options GEX, SEC 13F, Prediction Markets & Sports Quant.",
+  "description": "17 live data tools: KYB, 9-ATS Hiring, SEO/llms.txt, News, Options GEX, SEC 13F & Sports Quant.",
   "repository": {
     "url": "https://github.com/poetsc/apify-ai-quant-kyb-workflows",
     "source": "github"
