@@ -11,6 +11,7 @@
   "main": "./mcp-server/index.mjs",
   "files": [
     "mcp-server/index.mjs",
+    "mcp-server/http.mjs",
     "README.md",
     "LICENSE",
     "server.json"
@@ -20,7 +21,7 @@
   },
   "scripts": {
     "start": "node mcp-server/index.mjs",
-    "start:http": "node mcp-server/index.mjs --http",
+    "start:http": "node mcp-server/http.mjs",
     "test": "node --test mcp-server/test.mjs"
   },
   "repository": {
