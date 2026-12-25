@@ -1,18 +1,26 @@
 {
   "name": "@poetsc/quant-hiring-seo-mcp",
-  "version": "1.0.0",
-  "description": "Zero-dependency Model Context Protocol (MCP) server for Sports Quant (Tennis Elo & Pinnacle Odds, Options Greeks/GEX, Prediction Markets, SEC 13F), 9-ATS Tech Hiring Signals, EU KYB/VAT, Google News & 2026 GEO/AEO llms.txt Auditing.",
+  "mcpName": "io.github.poetsc/quant-hiring-seo-mcp",
+  "version": "2.0.0",
+  "description": "Zero-dependency Model Context Protocol (MCP) server exposing 17 read-only live data tools for Company Due Diligence & KYB, 9-ATS Hiring Signals, SEO/GEO/llms.txt Auditing, PDF RAG Extraction, Equities/Options GEX/SEC 13F, Prediction Markets, Sports Quant & App Store ASO.",
   "type": "module",
   "license": "MIT",
   "bin": {
     "poetsc-mcp": "./mcp-server/index.mjs"
   },
   "main": "./mcp-server/index.mjs",
+  "files": [
+    "mcp-server/index.mjs",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
   "engines": {
     "node": ">=18.0.0"
   },
   "scripts": {
     "start": "node mcp-server/index.mjs",
+    "start:http": "node mcp-server/index.mjs --http",
     "test": "node --test mcp-server/test.mjs"
   },
   "repository": {
@@ -23,15 +31,19 @@
   "keywords": [
     "mcp",
     "model-context-protocol",
+    "mcp-server",
     "apify",
     "quant",
     "tennis-elo",
     "options-gex",
+    "sec-13f",
+    "prediction-markets",
     "ats-jobs",
     "hiring-signals",
     "eu-kyb",
     "llms-txt",
     "seo",
+    "aso",
     "n8n"
   ],
   "author": "Poetsc Data <https://github.com/poetsc>"

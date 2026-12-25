@@ -1,7 +1,13 @@
 {
   "mcpServers": {
-    "apify-poetsc-suite": {
-      "url": "https://mcp.apify.com/?actors=poetsc/ats-tech-jobs-api,poetsc/tennis-results,poetsc/keyword-autocomplete-seo-api,poetsc/eu-global-company-kyb-api,poetsc/sec-13f-tradingview-quant-api,poetsc/brand-domain-legal-intel-api,poetsc/seo-geo-markdown-crawler,poetsc/us-uk-gov-tenders-api,poetsc/eu-tenders-api,poetsc/yc-hackernews-intel-api,poetsc/pdf-to-markdown-api",
+    "poetsc-market-intelligence": {
+      "url": "https://textpurify.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    },
+    "poetsc-apify-hosted": {
+      "url": "https://mcp.apify.com/?actors=poetsc/ats-tech-jobs-api,poetsc/tennis-results,poetsc/yahoo-finance-options-api,poetsc/prediction-markets-api,poetsc/sec-13f-tradingview-quant-api,poetsc/seo-geo-markdown-crawler,poetsc/eu-global-company-kyb-api,poetsc/brand-domain-legal-intel-api,poetsc/domain-rdap-dns-intel-api,poetsc/google-news-rss-api,poetsc/keyword-autocomplete-seo-api,poetsc/pdf-to-markdown-api,poetsc/espn-sports-odds-api,poetsc/remote-jobs-aggregator-api,poetsc/app-store-aso-api,poetsc/google-play-aso-api,poetsc/substack-newsletter-api",
       "headers": {
         "Authorization": "Bearer YOUR_APIFY_TOKEN"
       }

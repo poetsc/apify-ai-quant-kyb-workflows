@@ -61,31 +61,55 @@ Import a JSON file from [n8n](n8n). Choose an HTTP Header Auth credential for ea
   - [17 · US Options Dealer Net GEX & Unusual Options Activity Scanner](n8n/17-options-v3-gex-uoa-scanner.json) (`poetsc/yahoo-finance-options-api` v3.0 — Black-Scholes Greeks, Net GEX, Gamma Flip, 25D IV Skew & UOA)
   - [18 · Weekly Technical SEO & 2026 GEO/AEO (`llms.txt` + AI Bots) Auditor](n8n/18-seo-geo-v3-llms-txt-audit.json) (`poetsc/seo-geo-markdown-crawler` v3.0 — 256MB zero-browser RAG Markdown & 9 AI crawler `robots.txt` matrix)
 
-### Model Context Protocol (MCP) Server
+### Model Context Protocol (MCP) Server — v2.0 (17 Live Tools + Streamable HTTP & Stdio)
 
-[![Poetsc Quant, Hiring & SEO MCP Server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows/badges/score.svg)](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows)
+[![Poetsc Market, Company & Quant Intelligence MCP Server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows/badges/score.svg)](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows)
 
-Browse the server's 8 tools, check its quality score, or test it online with [MCP Inspector on Glama](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows).
+Browse all **17 read-only tools**, 4 workflow prompts, and catalog resource, or test live with [MCP Inspector on Glama](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows).
 
-Run the zero-dependency MIT stdio MCP server (`mcp-server/index.mjs`) in Claude Desktop, Cursor, Windsurf, or any MCP client to expose **8 live zero-proxy data tools** backed by Apify Standby endpoints:
+Connect via **Hosted Streamable HTTP** (`https://textpurify.com/mcp`), **local stdio** (`mcp-server/index.mjs`), or **Docker** (`Dockerfile`, `glama.json`, `smithery.yaml`, and Official MCP Registry `server.json` included). All 17 tools carry standard MCP `readOnlyHint: true` annotations and compose into 4 closed-loop research workflows backed by live Apify Standby endpoints:
 
-| MCP Tool | Live Data Source |
-|---|---|
-| `get_tennis_results_elo` | ATP/WTA results, Pinnacle closing odds, Power-devigged fair probabilities, CLV steam, zero-leakage Surface Elo & official rankings |
-| `search_ats_hiring_signals` | 9 employer ATS platforms (Greenhouse, Ashby, Lever, SmartRecruiters, Workable, Recruitee, BreezyHR, Personio, Workday CXS), `companyDomains` auto-discovery & B2B hiring intent signals |
-| `get_options_greeks_gex` | Live US options chains, Black-Scholes Greeks, Dealer Net GEX, Gamma Flip Strike, 25D IV Skew, Max Pain & UOA |
-| `get_prediction_markets_orderbook` | Polymarket & Kalshi odds + live Polymarket CLOB orderbook depth & $1k slippage |
-| `audit_seo_geo_llms_txt` | Zero-browser Technical SEO (0-100), `/llms.txt` & 9 AI bot `robots.txt` policies + RAG Markdown chunks |
-| `verify_eu_company_kyb_vat` | GLEIF LEI, France SIRENE, UK Companies House, Norway/Finland/Poland registries & EU VIES VAT |
-| `screen_stocks_sec_13f` | Liquid NYSE/NASDAQ/AMEX screeners, CUSIP-aggregated SEC 13F diffs (`EXITED_POSITION`) & SEC XBRL 10-K financials |
-| `search_google_news_decoded` | >100 article Google News date slicing + decoded real publisher URLs |
+| Workflow | MCP Tool | Live Standby Data Source |
+|---|---|---|
+| **Company & Hiring** | `resolve_company_domain` | Resolve company names to domains, Brand Kits (logos/hex/fonts) & EU Legal Imprints (`poetsc/brand-domain-legal-intel-api`) |
+| **Company & Hiring** | `verify_company_registry` | GLEIF LEI + parent tree, France SIRENE, UK Companies House, NO/FI/PL registries & EU VIES VAT (`poetsc/eu-global-company-kyb-api`) |
+| **Company & Hiring** | `audit_domain_security` | Bulk 590+ TLD RDAP availability, DNS/SPF/DMARC email security, TLS/SSL certs & HTTP redirects (`poetsc/domain-rdap-dns-intel-api`) |
+| **Company & Hiring** | `search_company_jobs` | 9 employer ATS platforms, `companyDomains` auto-discovery, salary bands & 9 B2B hiring intent signals (`poetsc/ats-tech-jobs-api`) |
+| **Company & Hiring** | `search_remote_jobs` | 7 remote job boards + optional employer ATS boards filtered by region, salary & recency (`poetsc/remote-jobs-aggregator-api`) |
+| **Web, SEO & Docs** | `search_news_articles` | >100 article Google News date slicing, topics, RSS feeds, canonical URL decoding & full-text Markdown (`poetsc/google-news-rss-api`) |
+| **Web, SEO & Docs** | `audit_website_seo` | Zero-browser Technical SEO (0-100), 2026 GEO/AEO `/llms.txt` & 9 AI bot `robots.txt` policies, RAG Markdown & broken links (`poetsc/seo-geo-markdown-crawler`) |
+| **Web, SEO & Docs** | `extract_pdf_markdown` | Fast digital PDF to page-by-page Markdown & overlapping RAG chunks (`poetsc/pdf-to-markdown-api`) |
+| **Web, SEO & Docs** | `expand_search_keywords` | 7-engine SEO autocomplete consensus, a-z & question expansion + intent classification (`poetsc/keyword-autocomplete-seo-api`) |
+| **Web, SEO & Docs** | `search_substack_posts` | Substack archives (including custom domains), category leaderboards, search & public Markdown (`poetsc/substack-newsletter-api`) |
+| **Financial & Sports Quant** | `screen_equities_and_filings` | Liquid NYSE/NASDAQ/AMEX/crypto screeners, SEC 13F-HR QoQ diffs (incl. exited positions) & 5-10y SEC 10-K XBRL financials (`poetsc/sec-13f-tradingview-quant-api`) |
+| **Financial & Sports Quant** | `get_options_analytics` | Live US options chains, Black-Scholes Greeks, Dealer Net GEX, Gamma Flip, 25D IV Skew, UOA, OHLCV bars & quotes (`poetsc/yahoo-finance-options-api`) |
+| **Financial & Sports Quant** | `get_prediction_markets` | Polymarket & Kalshi odds, cross-venue comparison, live Polymarket CLOB orderbook depth/$1k slippage & price history (`poetsc/prediction-markets-api`) |
+| **Financial & Sports Quant** | `get_tennis_matches` | ATP/WTA/Challenger/ITF results, schedules, live scores, official rankings, player histories, Pinnacle odds & zero-leakage Surface Elo (`poetsc/tennis-results`) |
+| **Financial & Sports Quant** | `get_sports_odds_and_props` | 14-league scoreboards & betting odds, standings, NBA player boxscore prop logs & 1999-2026 NFL historical odds (`poetsc/espn-sports-odds-api`) |
+| **Mobile App ASO** | `analyze_ios_app_store` | Apple App Store keyword difficulty & autocomplete, multi-country reviews, metadata lookup & Top Charts (`poetsc/app-store-aso-api`) |
+| **Mobile App ASO** | `analyze_google_play_store` | Google Play keyword ASO, reviews with developer-reply & version filters, Top Charts & package lookup (`poetsc/google-play-aso-api`) |
 
-#### Claude Desktop / Cursor Configuration
+#### Option 1: Hosted Streamable HTTP (Zero Install — Claude, Cursor, VS Code, Smithery)
 
 ```json
 {
   "mcpServers": {
-    "poetsc-quant-hiring-seo": {
+    "poetsc-market-intelligence": {
+      "url": "https://textpurify.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+#### Option 2: Local Stdio (`npx` / Docker)
+
+```json
+{
+  "mcpServers": {
+    "poetsc-market-intelligence": {
       "command": "npx",
       "args": ["-y", "github:poetsc/apify-ai-quant-kyb-workflows"],
       "env": {
@@ -96,13 +120,15 @@ Run the zero-dependency MIT stdio MCP server (`mcp-server/index.mjs`) in Claude 
 }
 ```
 
-Or run locally / via Docker (`Dockerfile`, `glama.json`, and `smithery.yaml` included):
+Or run locally / via Docker:
 
 ```sh
 git clone https://github.com/poetsc/apify-ai-quant-kyb-workflows.git
 cd apify-ai-quant-kyb-workflows
 npm test
 APIFY_TOKEN=YOUR_APIFY_TOKEN node mcp-server/index.mjs
+# Or Streamable HTTP mode on port 3500:
+PORT=3500 node mcp-server/index.mjs --http
 ```
 
 ### Public Kaggle Benchmark Datasets
