@@ -63,9 +63,10 @@ Import a JSON file from [n8n](n8n). Choose an HTTP Header Auth credential for ea
 
 ### Model Context Protocol (MCP) Server — v2.0 (17 Live Tools + Streamable HTTP & Stdio)
 
+[![Poetsc Market, Company & Quant Intelligence MCP Server – remote connector score on Glama](https://glama.ai/mcp/connectors/io.github.poetsc/quant-hiring-seo-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.poetsc/quant-hiring-seo-mcp)
 [![Poetsc Market, Company & Quant Intelligence MCP Server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows/badges/score.svg)](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows)
 
-Browse all **17 read-only tools**, 4 workflow prompts, and catalog resource, or test live with [MCP Inspector on Glama](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows).
+Browse all **17 read-only tools**, 4 workflow prompts, and catalog resource on the [Remote MCP Docs Page](https://poetsc.github.io/apify-ai-quant-kyb-workflows/mcp.html), inspect the [verified Glama Remote Connector](https://glama.ai/mcp/connectors/io.github.poetsc/quant-hiring-seo-mcp), or test live with [MCP Inspector on Glama](https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows).
 
 Connect via **Hosted Streamable HTTP** (`https://textpurify.com/mcp`), **local stdio** (`mcp-server/index.mjs`), or **Docker** (`Dockerfile`, `glama.json`, `smithery.yaml`, and Official MCP Registry `server.json` included). All 17 tools carry standard MCP `readOnlyHint: true` annotations and compose into 4 closed-loop research workflows backed by live Apify Standby endpoints:
 

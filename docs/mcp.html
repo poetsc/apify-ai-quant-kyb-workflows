@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poetsc Market, Company &amp; Quant Intelligence — Hosted Remote MCP Server</title>
+<meta name="description" content="Connect Claude, Cursor, VS Code, or any MCP client to 17 read-only tools for equities/13F, US options GEX, Polymarket, tennis Elo, 9-ATS hiring signals, KYB, and technical SEO.">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:30px 5vw 70px;max-width:1120px;font:16px/1.6 system-ui,-apple-system,sans-serif;color:#122f32;background:#f7f8f4}
+nav,footer,.badges{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+nav{padding-bottom:20px;border-bottom:1px solid #cad5ce}
+nav strong{letter-spacing:.12em;font-size:14px}
+nav .links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
+a{color:#046857;text-underline-offset:4px}
+h1{font:normal clamp(34px,5vw,60px)/1.08 Georgia,serif;letter-spacing:-.035em;max-width:860px;margin:36px 0 18px}
+h2{font-size:21px;margin:36px 0 14px}
+h3{font-size:16px;margin:20px 0 8px}
+p{max-width:780px}
+.badges{justify-content:flex-start;margin:18px 0 28px}
+.endpoint-box{background:#123538;color:#eef9f2;border-radius:12px;padding:22px 24px;margin:24px 0}
+.endpoint-box code{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#aff8c3}
+pre{background:#0b282c;color:#e7f8ed;border:1px solid #2b4e50;border-radius:8px;padding:16px;overflow:auto;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:12px 0 20px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.92em}
+table{width:100%;border-collapse:collapse;margin:16px 0 28px;font-size:14.5px;background:#fff;border:1px solid #d0dcd6;border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid #e1eae5;vertical-align:top}
+th{background:#edf3ef;font-weight:600;color:#122f32}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#dcf5e3;color:#093a31;font-size:12px;font-weight:600;white-space:nowrap}
+footer{border-top:1px solid #cad5ce;padding-top:20px;margin-top:44px;font-size:14px}
+</style>
+</head>
+<body>
+<nav>
+  <strong>POETSC / REMOTE MCP SERVER</strong>
+  <div class="links">
+    <a href="index.html">Hiring Watch</a>
+    <a href="tennis.html">Tennis Data</a>
+    <a href="https://glama.ai/mcp/connectors/io.github.poetsc/quant-hiring-seo-mcp">Glama Connector ↗</a>
+    <a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows">GitHub (MIT) ↗</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Poetsc Market, Company &amp; Quant Intelligence MCP Server</h1>
+  <p>A hosted, stateless <strong>Streamable HTTP</strong> Model Context Protocol (MCP) server exposing <strong>17 read-only live data tools</strong> across equities/SEC 13F filings, US options Greeks &amp; Dealer Net GEX, prediction markets, ATP/WTA tennis Pinnacle odds &amp; zero-leakage Elo, 9-ATS B2B hiring signals, global KYB registries, technical SEO/GEO audits, and mobile App Store ASO.</p>
+  <div class="badges">
+    <a href="https://glama.ai/mcp/connectors/io.github.poetsc/quant-hiring-seo-mcp" rel="noopener">
+      <img src="https://glama.ai/mcp/connectors/io.github.poetsc/quant-hiring-seo-mcp/badges/score.svg" alt="Poetsc Market, Company &amp; Quant Intelligence MCP Server – Glama connector score" width="110" height="20">
+    </a>
+    <a href="https://glama.ai/mcp/connectors/io.github.poetsc/quant-hiring-seo-mcp">View verified connector listing &amp; TDQS score on Glama ↗</a>
+  </div>
+</header>
+
+<section class="endpoint-box">
+  <div><strong>Hosted Streamable HTTP Endpoint:</strong> <code>https://textpurify.com/mcp</code></div>
+  <div style="margin-top:8px;font-size:14px;color:#cfe4dc">
+    Registry ID: <code>io.github.poetsc/quant-hiring-seo-mcp</code> · Protocol: Streamable HTTP (<code>2025-11-25</code> / <code>2025-06-18</code>) · Tool discovery (<code>initialize</code>, <code>tools/list</code>, <code>prompts/list</code>, <code>resources/read</code>) works anonymously; live tool calls forward your <code>Authorization: Bearer YOUR_APIFY_TOKEN</code> header directly to Apify Standby endpoints.
+  </div>
+</section>
+
+<section>
+  <h2>Quick Connect</h2>
+
+  <h3>Claude Code</h3>
+<pre>claude mcp add --transport http poetsc-market-intelligence https://textpurify.com/mcp \
+  --header "Authorization: Bearer YOUR_APIFY_TOKEN"</pre>
+
+  <h3>Cursor / VS Code / Generic <code>mcp.json</code></h3>
+<pre>{
+  "mcpServers": {
+    "poetsc-market-intelligence": {
+      "url": "https://textpurify.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</pre>
+</section>
+
+<section>
+  <h2>17 Read-Only Tools (4 Research Workflows)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Workflow</th>
+        <th>MCP Tool</th>
+        <th>Live Data Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="pill">Financial &amp; Sports Quant</span></td><td><code>screen_equities_and_filings</code></td><td>NYSE/NASDAQ/AMEX/crypto screeners, SEC 13F-HR QoQ diffs &amp; 5–10y SEC 10-K XBRL financials</td></tr>
+      <tr><td><span class="pill">Financial &amp; Sports Quant</span></td><td><code>get_options_analytics</code></td><td>Live US options chains, Black-Scholes Greeks, Dealer Net GEX, Gamma Flip, 25D IV Skew &amp; UOA</td></tr>
+      <tr><td><span class="pill">Financial &amp; Sports Quant</span></td><td><code>get_prediction_markets</code></td><td>Polymarket &amp; Kalshi odds, cross-venue comparison, live Polymarket CLOB orderbook depth &amp; slippage</td></tr>
+      <tr><td><span class="pill">Financial &amp; Sports Quant</span></td><td><code>get_tennis_matches</code></td><td>ATP/WTA/Challenger/ITF results, schedules, live scores, rankings, Pinnacle odds &amp; zero-leakage Surface Elo</td></tr>
+      <tr><td><span class="pill">Financial &amp; Sports Quant</span></td><td><code>get_sports_odds_and_props</code></td><td>14-league scoreboards &amp; betting odds, standings, NBA player boxscore props &amp; 1999–2026 NFL history</td></tr>
+      <tr><td><span class="pill">Company &amp; Hiring</span></td><td><code>resolve_company_domain</code></td><td>Company name to domain resolution, Brand Kits (logos/hex/fonts) &amp; EU Legal Imprints</td></tr>
+      <tr><td><span class="pill">Company &amp; Hiring</span></td><td><code>verify_company_registry</code></td><td>GLEIF LEI + parent tree, France SIRENE, UK Companies House, NO/FI/PL registries &amp; EU VIES VAT</td></tr>
+      <tr><td><span class="pill">Company &amp; Hiring</span></td><td><code>audit_domain_security</code></td><td>Bulk 590+ TLD RDAP availability, DNS/SPF/DMARC email security, TLS certificates &amp; HTTP redirects</td></tr>
+      <tr><td><span class="pill">Company &amp; Hiring</span></td><td><code>search_company_jobs</code></td><td>9 employer ATS platforms, domain auto-discovery, salary bands &amp; 9 B2B hiring intent signals</td></tr>
+      <tr><td><span class="pill">Company &amp; Hiring</span></td><td><code>search_remote_jobs</code></td><td>7 remote job boards + optional employer ATS boards filtered by region, salary &amp; recency</td></tr>
+      <tr><td><span class="pill">Web, SEO &amp; Docs</span></td><td><code>search_news_articles</code></td><td>Google News date-window slicing (&gt;100 articles), topics, RSS feeds, canonical URL decoding &amp; Markdown</td></tr>
+      <tr><td><span class="pill">Web, SEO &amp; Docs</span></td><td><code>audit_website_seo</code></td><td>Zero-browser Technical SEO (0–100), 2026 GEO/AEO <code>/llms.txt</code> &amp; 9 AI bot <code>robots.txt</code> policies</td></tr>
+      <tr><td><span class="pill">Web, SEO &amp; Docs</span></td><td><code>extract_pdf_markdown</code></td><td>Fast digital PDF to page-by-page Markdown &amp; overlapping RAG chunks</td></tr>
+      <tr><td><span class="pill">Web, SEO &amp; Docs</span></td><td><code>expand_search_keywords</code></td><td>7-engine SEO autocomplete consensus, a–z &amp; question expansion + search intent classification</td></tr>
+      <tr><td><span class="pill">Web, SEO &amp; Docs</span></td><td><code>search_substack_posts</code></td><td>Substack publication archives (including custom domains), leaderboards, search &amp; public Markdown</td></tr>
+      <tr><td><span class="pill">Mobile App ASO</span></td><td><code>analyze_ios_app_store</code></td><td>Apple App Store keyword difficulty &amp; autocomplete, multi-country reviews, metadata &amp; Top Charts</td></tr>
+      <tr><td><span class="pill">Mobile App ASO</span></td><td><code>analyze_google_play_store</code></td><td>Google Play keyword ASO, reviews with developer-reply &amp; version filters, Top Charts &amp; metadata</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<footer>
+  <div>
+    Listed on <a href="https://glama.ai/mcp/connectors/io.github.poetsc/quant-hiring-seo-mcp">Glama Remote MCP Connectors</a> ·
+    <a href="https://glama.ai/mcp/servers/poetsc/apify-ai-quant-kyb-workflows">Glama MCP Server Inspector</a> ·
+    <a href="https://apify.com/poetsc">Apify Store Profile</a>
+  </div>
+  <div>
+    <a href="https://github.com/poetsc/apify-ai-quant-kyb-workflows">MIT Source &amp; n8n Templates ↗</a>
+  </div>
+</footer>
+</body>
+</html>
