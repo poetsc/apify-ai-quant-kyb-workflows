@@ -1538,6 +1538,44 @@ export function createHttpServer({ fetchImpl = fetch } = {}) {
       return;
     }
 
+    if (
+      req.method === 'GET' &&
+      (urlPath === '/.well-known/mcp.json' || urlPath === '/.well-known/mcp/server-card.json')
+    ) {
+      res.writeHead(200, { ...CORS, 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(
+        JSON.stringify(
+          {
+            serverInfo: SERVER_INFO,
+            registryName: 'io.github.poetsc/quant-hiring-seo-mcp',
+            homepage: 'https://poetsc.github.io/apify-ai-quant-kyb-workflows/mcp.html',
+            repository: 'https://github.com/poetsc/apify-ai-quant-kyb-workflows',
+            glamaConnector: 'https://glama.ai/mcp/connectors/io.github.poetsc/quant-hiring-seo-mcp',
+            transport: {
+              type: 'streamable-http',
+              endpoint: 'https://textpurify.com/mcp',
+            },
+            authentication: {
+              discovery: 'none',
+              toolExecution: 'bearer',
+              header: 'Authorization',
+              scheme: 'Bearer',
+              tokenUrl: 'https://console.apify.com/settings/integrations',
+            },
+            capabilities: {
+              tools: TOOLS.length,
+              prompts: PROMPTS.length,
+              resources: RESOURCES.length,
+            },
+            tools: TOOLS.map((t) => ({ name: t.name, title: t.annotations.title, readOnly: true })),
+          },
+          null,
+          2,
+        ),
+      );
+      return;
+    }
+
     if (req.method === 'GET' && (urlPath === '/' || urlPath === '/mcp' || urlPath === '/mcp/')) {
       const accept = String(req.headers.accept || '');
       if (accept.includes('text/event-stream')) {

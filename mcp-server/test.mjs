@@ -121,6 +121,11 @@ test('Streamable HTTP transport handles GET /health, POST initialize, notificati
     assert.equal(health.ok, true);
     assert.equal(health.tools, 17);
 
+    const card = await fetch(`${base}/.well-known/mcp.json`).then((r) => r.json());
+    assert.equal(card.registryName, 'io.github.poetsc/quant-hiring-seo-mcp');
+    assert.equal(card.transport.endpoint, 'https://textpurify.com/mcp');
+    assert.equal(card.tools.length, 17);
+
     const notif = await fetch(`${base}/mcp`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
