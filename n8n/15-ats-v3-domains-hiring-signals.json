@@ -1,29 +1,78 @@
 {
-  "name": "B2B Competitor Executive & Sales Hiring Signals Monitor (9 ATS Platforms)",
+  "name": "Monitor competitor executive & sales hiring signals across 9 ATS platforms with Apify, Google Sheets & Slack",
   "nodes": [
     {
-      "id": "note-1",
-      "name": "Setup Guide",
+      "id": "note-overview",
+      "name": "Sticky Note - Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        140,
-        120
+        -80,
+        -240
       ],
       "parameters": {
-        "width": 420,
-        "height": 220,
-        "content": "## Competitor Hiring Intent Alerts\n1. Add HTTP Header Auth (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Replace `companyDomains` with your target accounts/competitors (auto-detects Greenhouse, Ashby, Lever, Workday, Personio, etc.).\n3. First run sets silent baseline; daily runs emit only new Executive/Sales/AI roles.\nActor: https://apify.com/poetsc/ats-tech-jobs-api"
+        "width": 560,
+        "height": 280,
+        "color": 7,
+        "content": "## B2B Competitor Hiring Intent Monitor (9 ATS Platforms)\nAutomatically discovers employer ATS boards from plain company domains (Greenhouse, Ashby, Lever, Workday, Personio, SmartRecruiters, Workable, Recruitee, BreezyHR), archives all new roles to **Google Sheets**, and alerts **Slack** on high-intent executive/sales/AI hires.\n\n### Setup\n1. Create **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`) for [poetsc/ats-tech-jobs-api](https://apify.com/poetsc/ats-tech-jobs-api).\n2. Connect **Google Sheets** and **Slack** credentials.\n3. Edit `companyDomainsCsv`, `googleSheetId`, and `slackChannel` in **Workflow Configuration**."
       }
     },
     {
-      "id": "trigger-1",
+      "id": "note-step-1",
+      "name": "Sticky Note - Step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 5,
+        "content": "### 1. Schedule & Target Account Watchlist\nRuns daily at 08:00 UTC. Update `companyDomainsCsv` with any prospect or competitor domains."
+      }
+    },
+    {
+      "id": "note-step-2",
+      "name": "Sticky Note - Step 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        520,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 6,
+        "content": "### 2. Zero-Duplicate Incremental ATS Scan\nFirst run builds a silent baseline (`watchChangesOnly: true`); subsequent daily runs bill and deliver only net-new or edited openings."
+      }
+    },
+    {
+      "id": "note-step-3",
+      "name": "Sticky Note - Step 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        80
+      ],
+      "parameters": {
+        "width": 1120,
+        "height": 600,
+        "color": 4,
+        "content": "### 3. CRM Ledger + High-Intent GTM Alerts\n- **Top branch**: Logs every new role, salary range, and tech-stack tag into **Google Sheets**.\n- **Bottom branch**: Filters `EXECUTIVE_HIRE`, `SALES_EXPANSION`, or `AI_ML_BUILD` signals and posts an actionable digest to **Slack**."
+      }
+    },
+    {
+      "id": "trigger-schedule",
       "name": "Daily Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        180,
-        400
+        -20,
+        220
       ],
       "parameters": {
         "rule": {
@@ -37,13 +86,73 @@
       }
     },
     {
-      "id": "http-1",
-      "name": "Run Apify Actor",
+      "id": "trigger-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        390
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "set-config",
+      "name": "Workflow Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "companyDomainsCsv",
+              "value": "stripe.com,openai.com,anthropic.com,anduril.com,linear.app",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "stateStoreName",
+              "value": "n8n-hiring-signals",
+              "type": "string"
+            },
+            {
+              "id": "c3",
+              "name": "maxItems",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "c4",
+              "name": "googleSheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "c5",
+              "name": "slackChannel",
+              "value": "#competitive-intel",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "http-apify",
+      "name": "Fetch Data via Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        440,
-        400
+        580,
+        300
       ],
       "parameters": {
         "method": "POST",
@@ -52,23 +161,200 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"preset\": \"NONE\",\n  \"companyDomains\": [\n    \"stripe.com\",\n    \"openai.com\",\n    \"anthropic.com\",\n    \"anduril.com\",\n    \"linear.app\"\n  ],\n  \"signalFilter\": [\n    \"EXECUTIVE_HIRE\",\n    \"SALES_EXPANSION\",\n    \"AI_ML_BUILD\"\n  ],\n  \"includeDescription\": false,\n  \"stateStoreName\": \"n8n-hiring-signals\",\n  \"onlyNewItems\": true,\n  \"watchChangesOnly\": true,\n  \"includePreviousValues\": true,\n  \"maxItems\": 100\n}",
+        "jsonBody": "={{ JSON.stringify({ preset: \"NONE\", companyDomains: $json.companyDomainsCsv.split(\",\").map(s => s.trim()).filter(Boolean), signalFilter: [\"EXECUTIVE_HIRE\", \"SALES_EXPANSION\", \"AI_ML_BUILD\", \"SECURITY_COMPLIANCE\"], includeDescription: false, stateStoreName: $json.stateStoreName, onlyNewItems: true, watchChangesOnly: true, includePreviousValues: true, maxItems: $json.maxItems }) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
         }
       }
     },
     {
-      "id": "code-1",
-      "name": "Format Summary",
+      "id": "if-has-data",
+      "name": "Has New Records?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-non-empty",
+              "leftValue": "={{ String($json.title || $json.jobId || \"\") }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "noop-empty",
+      "name": "No New Records (Exit)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        840,
+        560
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "code-normalize-sheet",
+      "name": "Normalize Ledger Rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        700,
-        400
+        1180,
+        200
       ],
       "parameters": {
-        "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { count: items.length, generatedAt: new Date().toISOString(), sample: items.slice(0, 10), allItems: items } }];"
+        "jsCode": "return $input.all().map(({ json: j }) => ({\n  json: {\n    detectedAt: new Date().toISOString().slice(0, 10),\n    company: j.company || j.companyName || \"\",\n    ats: j.ats || j.source || \"\",\n    title: j.title || \"\",\n    location: j.location || \"\",\n    seniority: j.seniority || \"\",\n    signals: Array.isArray(j.hiringSignals) ? j.hiringSignals.join(\", \") : \"\",\n    salaryMin: j.salaryMin ?? null,\n    salaryMax: j.salaryMax ?? null,\n    changeType: j.changeType || \"new\",\n    url: j.url || j.applyUrl || \"\",\n  },\n}));"
+      }
+    },
+    {
+      "id": "gsheets-append",
+      "name": "Archive to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1480,
+        200
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Workflow Configuration').item.json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Hiring Signals"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "code-score-signals",
+      "name": "Compute Signals & Metrics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        440
+      ],
+      "parameters": {
+        "jsCode": "return $input.all().map(({ json: j }) => {\n  const sigs = Array.isArray(j.hiringSignals) ? j.hiringSignals : [];\n  const priority = sigs.some(s => [\"EXECUTIVE_HIRE\", \"SALES_EXPANSION\", \"AI_ML_BUILD\"].includes(s));\n  return {\n    json: {\n      company: j.company || j.companyName || \"Unknown\",\n      title: j.title || \"\",\n      location: j.location || \"Unspecified\",\n      signals: sigs,\n      changeType: j.changeType || \"new\",\n      url: j.url || j.applyUrl || \"\",\n      isHighSignal: priority,\n    },\n  };\n});"
+      }
+    },
+    {
+      "id": "filter-high-signal",
+      "name": "Filter High-Priority Signals",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-high-signal",
+              "leftValue": "={{ $json.isHighSignal }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aggregate-signals",
+      "name": "Aggregate Qualified Signals",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        440
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "signals",
+        "include": "allFields",
+        "options": {}
+      }
+    },
+    {
+      "id": "code-build-digest",
+      "name": "Format Daily Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const signals = $input.first()?.json?.signals || [];\nconst total = $(\"Fetch Data via Apify\").all().length;\nconst lines = [\n  `*Daily Competitor Hiring Intent Digest* (${new Date().toISOString().slice(0, 10)})`,\n  `New/changed tracked roles: *${total}* | High-intent executive/GTM/AI roles: *${signals.length}*`,\n  \"\",\n  ...signals.slice(0, 10).map((s, i) => `${i + 1}. *${s.company}* — ${s.title} (${s.location}) [${s.signals.join(\", \")}] ${s.url}`),\n];\nreturn [{ json: { total, signalCount: signals.length, slackText: lines.join(\"\\n\") } }];"
+      }
+    },
+    {
+      "id": "slack-alert",
+      "name": "Send Digest to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        440
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Workflow Configuration').first().json.slackChannel }}"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
       }
     }
   ],
@@ -77,18 +363,118 @@
       "main": [
         [
           {
-            "node": "Run Apify Actor",
+            "node": "Workflow Configuration",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Apify Actor": {
+    "Manual Test Trigger": {
       "main": [
         [
           {
-            "node": "Format Summary",
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration": {
+      "main": [
+        [
+          {
+            "node": "Fetch Data via Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Data via Apify": {
+      "main": [
+        [
+          {
+            "node": "Has New Records?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Records?": {
+      "main": [
+        [
+          {
+            "node": "Normalize Ledger Rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Compute Signals & Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Records (Exit)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Ledger Rows": {
+      "main": [
+        [
+          {
+            "node": "Archive to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Signals & Metrics": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Priority Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Priority Signals": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Qualified Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Qualified Signals": {
+      "main": [
+        [
+          {
+            "node": "Format Daily Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Daily Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Digest to Slack",
             "type": "main",
             "index": 0
           }

@@ -1,29 +1,78 @@
 {
-  "name": "Daily ATP & WTA Tennis Closing Odds + Zero-Leakage Elo Quant Pipeline",
+  "name": "Collect daily ATP & WTA tennis closing odds, Elo edge & steam alerts with Apify, Google Sheets & Slack",
   "nodes": [
     {
-      "id": "note-1",
-      "name": "Setup Guide",
+      "id": "note-overview",
+      "name": "Sticky Note - Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        140,
-        120
+        -80,
+        -240
       ],
       "parameters": {
-        "width": 420,
-        "height": 220,
-        "content": "## Tennis Closing Odds & Elo Pipeline\n1. Create an HTTP Header Auth credential: `Authorization: Bearer YOUR_APIFY_TOKEN`.\n2. Runs daily at 09:00 UTC pulling yesterday ATP/WTA singles with Pinnacle closing odds & pre-match Elo.\n3. Connect **Format Summary** to Google Sheets, Postgres, or Slack.\nActor: https://apify.com/poetsc/tennis-results"
+        "width": 560,
+        "height": 280,
+        "color": 7,
+        "content": "## Daily Tennis Closing Odds, Elo Edge & Steam Pipeline\nAutomates a daily **09:00 UTC** quantitative tennis data feed with Pinnacle closing odds, Power-devigged fair probabilities, CLV steam, and strict prior-date Surface Elo ratings.\n\n### Setup (3 minutes)\n1. Create an **HTTP Header Auth** credential (`Authorization: Bearer YOUR_APIFY_TOKEN`) for [poetsc/tennis-results](https://apify.com/poetsc/tennis-results).\n2. Connect your **Google Sheets** and **Slack** credentials.\n3. Edit **Workflow Configuration** (`googleSheetId`, `slackChannel`, `minEloEdgePct`, `maxMatches`).\n4. Run **Manual Test Trigger** once to verify columns, then activate **Daily Schedule**."
       }
     },
     {
-      "id": "trigger-1",
+      "id": "note-step-1",
+      "name": "Sticky Note - Step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 5,
+        "content": "### 1. Trigger & Parameters\nRuns every day at 09:00 UTC or on demand.\nAdjust `minEloEdgePct` (default `4`%) and `minSteamPct` (default `5`%) in **Workflow Configuration** without touching raw JSON."
+      }
+    },
+    {
+      "id": "note-step-2",
+      "name": "Sticky Note - Step 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        520,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 6,
+        "content": "### 2. Apify Incremental Fetch & Guardrail\nCalls `poetsc/tennis-results` with `oddsFilter: \"closing\"`, `includeQuantFeatures: true`, and `onlyNewItems: true` (zero duplicate rows across runs).\nIf there are no new completed matches with closing odds, the workflow exits cleanly."
+      }
+    },
+    {
+      "id": "note-step-3",
+      "name": "Sticky Note - Step 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        80
+      ],
+      "parameters": {
+        "width": 1120,
+        "height": 600,
+        "color": 4,
+        "content": "### 3. Dual Output: Backtest Ledger + High-Conviction Slack Digest\n- **Top branch**: Normalizes every match with Elo, fair probability, CLV steam, and flat-stake P&L into a **Google Sheets** backtest ledger.\n- **Bottom branch**: Scores Elo edge & sharp line movement, filters only high-conviction signals, aggregates the slate, and posts a formatted **Slack** digest."
+      }
+    },
+    {
+      "id": "trigger-schedule",
       "name": "Daily Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        180,
-        400
+        -20,
+        220
       ],
       "parameters": {
         "rule": {
@@ -37,13 +86,85 @@
       }
     },
     {
-      "id": "http-1",
-      "name": "Run Apify Actor",
+      "id": "trigger-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        390
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "set-config",
+      "name": "Workflow Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "oddsFilter",
+              "value": "closing",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "maxMatches",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "c3",
+              "name": "stateStoreName",
+              "value": "n8n-tennis-daily",
+              "type": "string"
+            },
+            {
+              "id": "c4",
+              "name": "minEloEdgePct",
+              "value": 4,
+              "type": "number"
+            },
+            {
+              "id": "c5",
+              "name": "minSteamPct",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "c6",
+              "name": "googleSheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "c7",
+              "name": "slackChannel",
+              "value": "#tennis-quant",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "http-apify",
+      "name": "Fetch Data via Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        440,
-        400
+        580,
+        300
       ],
       "parameters": {
         "method": "POST",
@@ -52,23 +173,200 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"mode\": \"results\",\n  \"tours\": [\n    \"atp-single\",\n    \"wta-single\"\n  ],\n  \"oddsFilter\": \"closing\",\n  \"includeQuantFeatures\": true,\n  \"stateStoreName\": \"n8n-tennis-daily\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 100\n}",
+        "jsonBody": "={{ JSON.stringify({ mode: \"results\", tours: [\"atp-single\", \"wta-single\"], oddsFilter: $json.oddsFilter, includeQuantFeatures: true, enrichRankings: true, stateStoreName: $json.stateStoreName, onlyNewItems: true, maxMatches: $json.maxMatches }) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
         }
       }
     },
     {
-      "id": "code-1",
-      "name": "Format Summary",
+      "id": "if-has-data",
+      "name": "Has New Records?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-non-empty",
+              "leftValue": "={{ String($json.matchId || $json.player1 || \"\") }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "noop-empty",
+      "name": "No New Records (Exit)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        840,
+        560
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "code-normalize-sheet",
+      "name": "Normalize Ledger Rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        700,
-        400
+        1180,
+        200
       ],
       "parameters": {
-        "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { count: items.length, generatedAt: new Date().toISOString(), sample: items.slice(0, 10), allItems: items } }];"
+        "jsCode": "return $input.all().map(({ json: m }) => ({\n  json: {\n    matchId: m.matchId || `${m.date || \"\"}_${m.player1 || \"\"}_${m.player2 || \"\"}`,\n    dateUtc: m.date || m.matchDate || \"\",\n    tour: m.tour || \"\",\n    tournament: m.tournament || \"\",\n    surface: m.surface || \"\",\n    player1: m.player1 || \"\",\n    player2: m.player2 || \"\",\n    winner: m.winner || \"\",\n    score: m.score || \"\",\n    closingOddsP1: m.closingOddsPlayer1 ?? m.oddsPlayer1 ?? null,\n    closingOddsP2: m.closingOddsPlayer2 ?? m.oddsPlayer2 ?? null,\n    fairProbP1: m.fairProbPlayer1 ?? m.quant?.fairProbPlayer1 ?? null,\n    eloProbP1: m.eloWinProbPlayer1 ?? m.quant?.eloWinProbPlayer1 ?? null,\n    eloEdgePct: m.eloEdgePctPlayer1 ?? m.quant?.eloEdgePctPlayer1 ?? null,\n    clvSteamPct: m.clvSteamPct ?? m.quant?.clvSteamPct ?? null,\n    flatStakePnl: m.flatStakePnl ?? m.quant?.flatStakePnl ?? null,\n  },\n}));"
+      }
+    },
+    {
+      "id": "gsheets-append",
+      "name": "Archive to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1480,
+        200
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Workflow Configuration').item.json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Tennis Ledger"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "code-score-signals",
+      "name": "Compute Signals & Metrics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const cfg = $(\"Workflow Configuration\").first().json;\nconst minEdge = Number(cfg.minEloEdgePct ?? 4);\nconst minSteam = Number(cfg.minSteamPct ?? 5);\nreturn $input.all().map(({ json: m }) => {\n  const fairP1 = Number(m.fairProbPlayer1 ?? m.quant?.fairProbPlayer1 ?? 0);\n  const eloP1 = Number(m.eloWinProbPlayer1 ?? m.quant?.eloWinProbPlayer1 ?? 0);\n  const computedEdge = m.eloEdgePctPlayer1 ?? m.quant?.eloEdgePctPlayer1 ?? (fairP1 > 0 && eloP1 > 0 ? Number(((eloP1 - fairP1) * 100).toFixed(2)) : 0);\n  const steamPct = Number(m.clvSteamPct ?? m.quant?.clvSteamPct ?? 0);\n  const tags = [];\n  if (Math.abs(computedEdge) >= minEdge) tags.push(`ELO_EDGE_${computedEdge > 0 ? \"+\" : \"\"}${computedEdge}%`);\n  if (Math.abs(steamPct) >= minSteam) tags.push(`STEAM_${steamPct > 0 ? \"+\" : \"\"}${steamPct}%`);\n  return {\n    json: {\n      dateUtc: m.date || m.matchDate || \"\",\n      tour: m.tour || \"\",\n      tournament: m.tournament || \"\",\n      surface: m.surface || \"\",\n      matchup: `${m.player1 || \"?\"} vs ${m.player2 || \"?\"}`,\n      winner: m.winner || \"\",\n      score: m.score || \"\",\n      closingOdds: `${m.closingOddsPlayer1 ?? \"-\"} / ${m.closingOddsPlayer2 ?? \"-\"}`,\n      eloEdgePct: computedEdge,\n      steamPct,\n      tags,\n      isHighSignal: tags.length > 0,\n    },\n  };\n});"
+      }
+    },
+    {
+      "id": "filter-high-signal",
+      "name": "Filter High-Priority Signals",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-high-signal",
+              "leftValue": "={{ $json.isHighSignal }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aggregate-signals",
+      "name": "Aggregate Qualified Signals",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        440
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "signals",
+        "include": "allFields",
+        "options": {}
+      }
+    },
+    {
+      "id": "code-build-digest",
+      "name": "Format Daily Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const signals = $input.first()?.json?.signals || [];\nconst totalAudited = $(\"Fetch Data via Apify\").all().length;\nconst top = [...signals].sort((a, b) => Math.abs(b.eloEdgePct || 0) - Math.abs(a.eloEdgePct || 0)).slice(0, 8);\nconst lines = [\n  `*Daily Tennis Quant Digest* (${new Date().toISOString().slice(0, 10)})`,\n  `Total new closing-odds matches archived: *${totalAudited}* | High-conviction signals: *${signals.length}*`,\n  \"\",\n  ...top.map((s, i) => `${i + 1}. *${s.matchup}* (${s.tournament}, ${s.surface}) — Winner: ${s.winner} (${s.score}) | Odds: ${s.closingOdds} | ${s.tags.join(\", \")}`),\n];\nreturn [{ json: { totalAudited, signalCount: signals.length, slackText: lines.join(\"\\n\") } }];"
+      }
+    },
+    {
+      "id": "slack-alert",
+      "name": "Send Digest to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        440
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Workflow Configuration').first().json.slackChannel }}"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
       }
     }
   ],
@@ -77,18 +375,118 @@
       "main": [
         [
           {
-            "node": "Run Apify Actor",
+            "node": "Workflow Configuration",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Apify Actor": {
+    "Manual Test Trigger": {
       "main": [
         [
           {
-            "node": "Format Summary",
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration": {
+      "main": [
+        [
+          {
+            "node": "Fetch Data via Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Data via Apify": {
+      "main": [
+        [
+          {
+            "node": "Has New Records?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Records?": {
+      "main": [
+        [
+          {
+            "node": "Normalize Ledger Rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Compute Signals & Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Records (Exit)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Ledger Rows": {
+      "main": [
+        [
+          {
+            "node": "Archive to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Signals & Metrics": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Priority Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Priority Signals": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Qualified Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Qualified Signals": {
+      "main": [
+        [
+          {
+            "node": "Format Daily Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Daily Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Digest to Slack",
             "type": "main",
             "index": 0
           }

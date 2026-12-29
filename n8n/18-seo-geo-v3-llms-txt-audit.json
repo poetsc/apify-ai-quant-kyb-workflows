@@ -1,49 +1,158 @@
 {
-  "name": "Weekly Technical SEO & 2026 GEO/AEO (llms.txt + AI Bots) Website Auditor",
+  "name": "Audit weekly Technical SEO & AI-search llms.txt readiness with Apify, Google Sheets & Slack",
   "nodes": [
     {
-      "id": "note-1",
-      "name": "Setup Guide",
+      "id": "note-overview",
+      "name": "Sticky Note - Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        140,
-        120
+        -80,
+        -240
       ],
       "parameters": {
-        "width": 420,
-        "height": 220,
-        "content": "## Weekly SEO & GEO/AEO AI-Search Readiness Audit\n1. Add HTTP Header Auth (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Replace `urls` with your domain or client sites.\n3. Checks llms.txt, 9 AI crawler robots.txt policies (GPTBot, ClaudeBot, PerplexityBot), schema & broken links.\nActor: https://apify.com/poetsc/seo-geo-markdown-crawler"
+        "width": 560,
+        "height": 280,
+        "color": 7,
+        "content": "## Weekly Technical SEO & GEO/AEO (`llms.txt` + AI Bots) Auditor\nRuns every Monday at **06:00 UTC** via zero-browser [poetsc/seo-geo-markdown-crawler](https://apify.com/poetsc/seo-geo-markdown-crawler), tracking `/llms.txt`, 9 AI crawler `robots.txt` policies (GPTBot, ClaudeBot, PerplexityBot), JSON-LD, and SEO/GEO scores in **Google Sheets**, and alerting **Slack** when any site falls below your threshold.\n\n### Setup\n1. Add **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Connect **Google Sheets** and **Slack** credentials.\n3. Set `startUrlsCsv` and `minGeoScore` in **Workflow Configuration**."
       }
     },
     {
-      "id": "trigger-1",
+      "id": "note-step-1",
+      "name": "Sticky Note - Step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 5,
+        "content": "### 1. Weekly Schedule & Domain List\nAdd your own or client domains in `startUrlsCsv` and choose `minGeoScore` alert threshold."
+      }
+    },
+    {
+      "id": "note-step-2",
+      "name": "Sticky Note - Step 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        520,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 6,
+        "content": "### 2. Zero-Browser GEO/AEO & llms.txt Audit\nAudits `robots.txt` AI bot rules, `/llms.txt`, `/llms-full.txt`, and structured data at 256MB memory."
+      }
+    },
+    {
+      "id": "note-step-3",
+      "name": "Sticky Note - Step 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        80
+      ],
+      "parameters": {
+        "width": 1120,
+        "height": 600,
+        "color": 4,
+        "content": "### 3. Historical Score Ledger + Failing-Site Alerts\n- **Top branch**: Logs every site’s SEO & GEO scores into **Google Sheets** for week-over-week tracking.\n- **Bottom branch**: Flags sites missing `/llms.txt` or scoring below `minGeoScore` and sends a prioritized **Slack** alert."
+      }
+    },
+    {
+      "id": "trigger-schedule",
       "name": "Daily Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        180,
-        400
+        -20,
+        220
       ],
       "parameters": {
         "rule": {
           "interval": [
             {
               "field": "cronExpression",
-              "expression": "0 6 * * *"
+              "expression": "0 6 * * 1"
             }
           ]
         }
       }
     },
     {
-      "id": "http-1",
-      "name": "Run Apify Actor",
+      "id": "trigger-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        390
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "set-config",
+      "name": "Workflow Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "startUrlsCsv",
+              "value": "https://stripe.com,https://vercel.com,https://docs.anthropic.com",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "minGeoScore",
+              "value": 75,
+              "type": "number"
+            },
+            {
+              "id": "c3",
+              "name": "maxItems",
+              "value": 20,
+              "type": "number"
+            },
+            {
+              "id": "c4",
+              "name": "googleSheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "c5",
+              "name": "slackChannel",
+              "value": "#seo-alerts",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "http-apify",
+      "name": "Fetch Data via Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        440,
-        400
+        580,
+        300
       ],
       "parameters": {
         "method": "POST",
@@ -52,23 +161,200 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"mode\": \"seo_geo_audit\",\n  \"urls\": [\n    \"https://stripe.com\",\n    \"https://vercel.com\"\n  ],\n  \"maxItems\": 10\n}",
+        "jsonBody": "={{ JSON.stringify({ mode: \"geo_audit\", startUrls: $json.startUrlsCsv.split(\",\").map(s => s.trim()).filter(Boolean), maxItems: $json.maxItems }) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
         }
       }
     },
     {
-      "id": "code-1",
-      "name": "Format Summary",
+      "id": "if-has-data",
+      "name": "Has New Records?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-non-empty",
+              "leftValue": "={{ String($json.url || $json.domain || \"\") }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "noop-empty",
+      "name": "No New Records (Exit)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        840,
+        560
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "code-normalize-sheet",
+      "name": "Normalize Ledger Rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        700,
-        400
+        1180,
+        200
       ],
       "parameters": {
-        "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { count: items.length, generatedAt: new Date().toISOString(), sample: items.slice(0, 10), allItems: items } }];"
+        "jsCode": "return $input.all().map(({ json: r }) => ({\n  json: {\n    auditedAt: new Date().toISOString().slice(0, 10),\n    url: r.url || \"\",\n    statusCode: r.statusCode ?? null,\n    seoScore: r.seoScore ?? null,\n    geoScore: r.geoScore ?? null,\n    hasLlmsTxt: Boolean(r.hasLlmsTxt),\n    title: r.title || \"\",\n    wordCount: r.wordCount ?? null,\n  },\n}));"
+      }
+    },
+    {
+      "id": "gsheets-append",
+      "name": "Archive to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1480,
+        200
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Workflow Configuration').item.json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "GEO SEO Audits"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "code-score-signals",
+      "name": "Compute Signals & Metrics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const minGeo = Number($(\"Workflow Configuration\").first().json.minGeoScore ?? 75);\nreturn $input.all().map(({ json: r }) => {\n  const geo = Number(r.geoScore ?? 0);\n  const needsFix = !r.hasLlmsTxt || geo < minGeo;\n  return {\n    json: {\n      url: r.url || \"\",\n      seoScore: r.seoScore ?? null,\n      geoScore: geo,\n      hasLlmsTxt: Boolean(r.hasLlmsTxt),\n      isHighSignal: needsFix,\n    },\n  };\n});"
+      }
+    },
+    {
+      "id": "filter-high-signal",
+      "name": "Filter High-Priority Signals",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-high-signal",
+              "leftValue": "={{ $json.isHighSignal }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aggregate-signals",
+      "name": "Aggregate Qualified Signals",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        440
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "signals",
+        "include": "allFields",
+        "options": {}
+      }
+    },
+    {
+      "id": "code-build-digest",
+      "name": "Format Daily Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const signals = $input.first()?.json?.signals || [];\nconst total = $(\"Fetch Data via Apify\").all().length;\nconst lines = [\n  `*Weekly SEO & GEO/llms.txt Audit* (${new Date().toISOString().slice(0, 10)})`,\n  `Audited sites: *${total}* | Needing attention: *${signals.length}*`,\n  \"\",\n  ...signals.slice(0, 10).map((s, i) => `${i + 1}. ${s.url} — GEO: *${s.geoScore}* | SEO: ${s.seoScore ?? \"-\"} | llms.txt: ${s.hasLlmsTxt ? \"YES\" : \"MISSING\"}`),\n];\nreturn [{ json: { total, signalCount: signals.length, slackText: lines.join(\"\\n\") } }];"
+      }
+    },
+    {
+      "id": "slack-alert",
+      "name": "Send Digest to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        440
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Workflow Configuration').first().json.slackChannel }}"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
       }
     }
   ],
@@ -77,18 +363,118 @@
       "main": [
         [
           {
-            "node": "Run Apify Actor",
+            "node": "Workflow Configuration",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Apify Actor": {
+    "Manual Test Trigger": {
       "main": [
         [
           {
-            "node": "Format Summary",
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration": {
+      "main": [
+        [
+          {
+            "node": "Fetch Data via Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Data via Apify": {
+      "main": [
+        [
+          {
+            "node": "Has New Records?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Records?": {
+      "main": [
+        [
+          {
+            "node": "Normalize Ledger Rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Compute Signals & Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Records (Exit)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Ledger Rows": {
+      "main": [
+        [
+          {
+            "node": "Archive to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Signals & Metrics": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Priority Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Priority Signals": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Qualified Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Qualified Signals": {
+      "main": [
+        [
+          {
+            "node": "Format Daily Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Daily Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Digest to Slack",
             "type": "main",
             "index": 0
           }

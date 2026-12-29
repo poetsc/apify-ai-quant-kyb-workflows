@@ -1,29 +1,78 @@
 {
-  "name": "Brand & Competitor Google News Monitor (>100 Articles + Real Publisher URLs)",
+  "name": "Track brand & competitor Google News coverage with decoded URLs, Sheets archive & Slack digest",
   "nodes": [
     {
-      "id": "note-1",
-      "name": "Setup Guide",
+      "id": "note-overview",
+      "name": "Sticky Note - Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        140,
-        120
+        -80,
+        -240
       ],
       "parameters": {
-        "width": 420,
-        "height": 220,
-        "content": "## Google News Daily Brand Digest\n1. Add HTTP Header Auth (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Customize `queries` to your brand, competitors, or stock tickers.\n3. Returns deduplicated headlines, sentiment, and decoded real publisher URLs.\nActor: https://apify.com/poetsc/google-news-rss-api"
+        "width": 560,
+        "height": 280,
+        "color": 7,
+        "content": "## Google News Brand & Competitor Monitor (>100 Articles)\nPulls daily deduplicated news with decoded canonical publisher URLs via [poetsc/google-news-rss-api](https://apify.com/poetsc/google-news-rss-api), archives every article to **Google Sheets**, and flags high-priority coverage in **Slack**.\n\n### Setup\n1. Add **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Connect **Google Sheets** and **Slack** credentials.\n3. Customize `queriesCsv` and `priorityKeywordsCsv` in **Workflow Configuration**."
       }
     },
     {
-      "id": "trigger-1",
+      "id": "note-step-1",
+      "name": "Sticky Note - Step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 5,
+        "content": "### 1. Daily Schedule & Query Watchlist\nEdit `queriesCsv` for your brand, competitors, or tickers."
+      }
+    },
+    {
+      "id": "note-step-2",
+      "name": "Sticky Note - Step 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        520,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 6,
+        "content": "### 2. Deduplicated Google News + Publisher URL Decoding\nDecodes opaque `news.google.com` redirects into real publisher URLs and tracks delivered headlines across runs via `onlyNewItems: true`."
+      }
+    },
+    {
+      "id": "note-step-3",
+      "name": "Sticky Note - Step 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        80
+      ],
+      "parameters": {
+        "width": 1120,
+        "height": 600,
+        "color": 4,
+        "content": "### 3. News Archive + Priority PR Alerting\n- **Top branch**: Stores all decoded headlines in **Google Sheets**.\n- **Bottom branch**: Filters articles matching funding/launch/outage/regulatory keywords and posts a clean **Slack** briefing."
+      }
+    },
+    {
+      "id": "trigger-schedule",
       "name": "Daily Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        180,
-        400
+        -20,
+        220
       ],
       "parameters": {
         "rule": {
@@ -37,13 +86,79 @@
       }
     },
     {
-      "id": "http-1",
-      "name": "Run Apify Actor",
+      "id": "trigger-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        390
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "set-config",
+      "name": "Workflow Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "queriesCsv",
+              "value": "OpenAI,Anthropic,Stripe",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "priorityKeywordsCsv",
+              "value": "launch,funding,acquire,lawsuit,outage,pricing,partnership,earnings",
+              "type": "string"
+            },
+            {
+              "id": "c3",
+              "name": "stateStoreName",
+              "value": "n8n-brand-news",
+              "type": "string"
+            },
+            {
+              "id": "c4",
+              "name": "maxItems",
+              "value": 60,
+              "type": "number"
+            },
+            {
+              "id": "c5",
+              "name": "googleSheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "c6",
+              "name": "slackChannel",
+              "value": "#brand-news",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "http-apify",
+      "name": "Fetch Data via Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        440,
-        400
+        580,
+        300
       ],
       "parameters": {
         "method": "POST",
@@ -52,23 +167,200 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"mode\": \"google_news_search\",\n  \"queries\": [\n    \"OpenAI\",\n    \"Anthropic\",\n    \"Stripe\"\n  ],\n  \"timeRange\": \"1d\",\n  \"decodeUrls\": true,\n  \"balanceQueries\": true,\n  \"uniqueHeadlines\": true,\n  \"stateStoreName\": \"n8n-brand-news\",\n  \"onlyNewItems\": true,\n  \"maxItems\": 60\n}",
+        "jsonBody": "={{ JSON.stringify({ mode: \"google_news_search\", queries: $json.queriesCsv.split(\",\").map(s => s.trim()).filter(Boolean), timeRange: \"1d\", decodeUrls: true, balanceQueries: true, uniqueHeadlines: true, stateStoreName: $json.stateStoreName, onlyNewItems: true, maxItems: $json.maxItems }) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
         }
       }
     },
     {
-      "id": "code-1",
-      "name": "Format Summary",
+      "id": "if-has-data",
+      "name": "Has New Records?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-non-empty",
+              "leftValue": "={{ String($json.title || $json.canonicalUrl || \"\") }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "noop-empty",
+      "name": "No New Records (Exit)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        840,
+        560
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "code-normalize-sheet",
+      "name": "Normalize Ledger Rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        700,
-        400
+        1180,
+        200
       ],
       "parameters": {
-        "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { count: items.length, generatedAt: new Date().toISOString(), sample: items.slice(0, 10), allItems: items } }];"
+        "jsCode": "return $input.all().map(({ json: a }) => ({\n  json: {\n    publishedAt: a.publishedAt || a.pubDate || \"\",\n    query: a.query || \"\",\n    publisher: a.publisher || a.source || \"\",\n    title: a.title || \"\",\n    canonicalUrl: a.canonicalUrl || a.url || \"\",\n    sentiment: a.sentiment || \"\",\n  },\n}));"
+      }
+    },
+    {
+      "id": "gsheets-append",
+      "name": "Archive to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1480,
+        200
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Workflow Configuration').item.json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "News Archive"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "code-score-signals",
+      "name": "Compute Signals & Metrics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const kws = String($(\"Workflow Configuration\").first().json.priorityKeywordsCsv || \"\").split(\",\").map(s => s.trim().toLowerCase()).filter(Boolean);\nreturn $input.all().map(({ json: a }) => {\n  const hay = `${a.title || \"\"} ${a.summary || \"\"}`.toLowerCase();\n  const matched = kws.filter(k => hay.includes(k));\n  return {\n    json: {\n      query: a.query || \"\",\n      publisher: a.publisher || a.source || \"Unknown\",\n      title: a.title || \"\",\n      canonicalUrl: a.canonicalUrl || a.url || \"\",\n      matchedKeywords: matched,\n      isHighSignal: matched.length > 0,\n    },\n  };\n});"
+      }
+    },
+    {
+      "id": "filter-high-signal",
+      "name": "Filter High-Priority Signals",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-high-signal",
+              "leftValue": "={{ $json.isHighSignal }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aggregate-signals",
+      "name": "Aggregate Qualified Signals",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        440
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "signals",
+        "include": "allFields",
+        "options": {}
+      }
+    },
+    {
+      "id": "code-build-digest",
+      "name": "Format Daily Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const signals = $input.first()?.json?.signals || [];\nconst total = $(\"Fetch Data via Apify\").all().length;\nconst lines = [\n  `*Daily Brand & Competitor News Digest* (${new Date().toISOString().slice(0, 10)})`,\n  `Archived articles: *${total}* | Priority PR alerts: *${signals.length}*`,\n  \"\",\n  ...signals.slice(0, 10).map((s, i) => `${i + 1}. *[${s.publisher}]* ${s.title} (${s.matchedKeywords.join(\", \")}) — ${s.canonicalUrl}`),\n];\nreturn [{ json: { total, signalCount: signals.length, slackText: lines.join(\"\\n\") } }];"
+      }
+    },
+    {
+      "id": "slack-alert",
+      "name": "Send Digest to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        440
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Workflow Configuration').first().json.slackChannel }}"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
       }
     }
   ],
@@ -77,18 +369,118 @@
       "main": [
         [
           {
-            "node": "Run Apify Actor",
+            "node": "Workflow Configuration",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Apify Actor": {
+    "Manual Test Trigger": {
       "main": [
         [
           {
-            "node": "Format Summary",
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration": {
+      "main": [
+        [
+          {
+            "node": "Fetch Data via Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Data via Apify": {
+      "main": [
+        [
+          {
+            "node": "Has New Records?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Records?": {
+      "main": [
+        [
+          {
+            "node": "Normalize Ledger Rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Compute Signals & Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Records (Exit)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Ledger Rows": {
+      "main": [
+        [
+          {
+            "node": "Archive to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Signals & Metrics": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Priority Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Priority Signals": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Qualified Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Qualified Signals": {
+      "main": [
+        [
+          {
+            "node": "Format Daily Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Daily Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Digest to Slack",
             "type": "main",
             "index": 0
           }

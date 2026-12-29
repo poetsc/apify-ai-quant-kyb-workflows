@@ -1,49 +1,158 @@
 {
-  "name": "Daily US Options Dealer Net GEX & Unusual Options Activity (UOA) Scanner",
+  "name": "Scan US options Dealer Net GEX & Unusual Options Activity with Apify, Google Sheets & Slack",
   "nodes": [
     {
-      "id": "note-1",
-      "name": "Setup Guide",
+      "id": "note-overview",
+      "name": "Sticky Note - Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        140,
-        120
+        -80,
+        -240
       ],
       "parameters": {
-        "width": 420,
-        "height": 220,
-        "content": "## Options GEX & Unusual Activity Scanner\n1. Add HTTP Header Auth (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Scans SPY, QQQ, NVDA, TSLA, AAPL for Vol/OI >= 1.5 unusual contracts + Dealer Net GEX & Gamma Flip.\n3. Connect output to Slack/Telegram/Discord webhook.\nActor: https://apify.com/poetsc/yahoo-finance-options-api"
+        "width": 560,
+        "height": 280,
+        "color": 7,
+        "content": "## US Options Dealer Net GEX & Unusual Activity (UOA) Scanner\nRuns every weekday at **14:00 UTC** via [poetsc/yahoo-finance-options-api](https://apify.com/poetsc/yahoo-finance-options-api), logs live Black-Scholes Greeks, Dealer Net GEX, Gamma Flip, and 25D IV Skew into **Google Sheets**, and alerts **Slack** on extreme Vol/OI sweeps.\n\n### Setup\n1. Add **HTTP Header Auth** (`Authorization: Bearer YOUR_APIFY_TOKEN`).\n2. Connect **Google Sheets** and **Slack** credentials.\n3. Edit `tickersCsv` and `minVolOiRatio` in **Workflow Configuration**."
       }
     },
     {
-      "id": "trigger-1",
+      "id": "note-step-1",
+      "name": "Sticky Note - Step 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 5,
+        "content": "### 1. Weekday Market Schedule & Ticker List\nConfigure tickers (e.g. `SPY,QQQ,NVDA,AAPL,TSLA`) and `minVolOiRatio` threshold."
+      }
+    },
+    {
+      "id": "note-step-2",
+      "name": "Sticky Note - Step 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        520,
+        80
+      ],
+      "parameters": {
+        "width": 560,
+        "height": 440,
+        "color": 6,
+        "content": "### 2. Live Options Chain + Greeks & Net GEX\nZero-proxy options chain enrichment with `unusualOnly: true` filtering before billing."
+      }
+    },
+    {
+      "id": "note-step-3",
+      "name": "Sticky Note - Step 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        80
+      ],
+      "parameters": {
+        "width": 1120,
+        "height": 600,
+        "color": 4,
+        "content": "### 3. Options Snapshot Archive + Extreme UOA Alerts\n- **Top branch**: Appends every unusual contract + GEX level to **Google Sheets**.\n- **Bottom branch**: Isolates extreme `Vol/OI >= minVolOiRatio` contracts and sends a concise **Slack** trading desk alert."
+      }
+    },
+    {
+      "id": "trigger-schedule",
       "name": "Daily Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        180,
-        400
+        -20,
+        220
       ],
       "parameters": {
         "rule": {
           "interval": [
             {
               "field": "cronExpression",
-              "expression": "0 14 * * *"
+              "expression": "0 14 * * 1-5"
             }
           ]
         }
       }
     },
     {
-      "id": "http-1",
-      "name": "Run Apify Actor",
+      "id": "trigger-manual",
+      "name": "Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        390
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "set-config",
+      "name": "Workflow Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "tickersCsv",
+              "value": "SPY,QQQ,NVDA,AAPL,TSLA",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "minVolOiRatio",
+              "value": 2.5,
+              "type": "number"
+            },
+            {
+              "id": "c3",
+              "name": "maxItems",
+              "value": 50,
+              "type": "number"
+            },
+            {
+              "id": "c4",
+              "name": "googleSheetId",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "c5",
+              "name": "slackChannel",
+              "value": "#options-flow",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "http-apify",
+      "name": "Fetch Data via Apify",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        440,
-        400
+        580,
+        300
       ],
       "parameters": {
         "method": "POST",
@@ -52,23 +161,200 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\n  \"mode\": \"options\",\n  \"tickers\": [\n    \"SPY\",\n    \"QQQ\",\n    \"NVDA\",\n    \"AAPL\",\n    \"TSLA\"\n  ],\n  \"unusualOnly\": true,\n  \"maxExpirationsPerTicker\": 2,\n  \"maxItems\": 50\n}",
+        "jsonBody": "={{ JSON.stringify({ mode: \"options\", tickers: $json.tickersCsv.split(\",\").map(s => s.trim().toUpperCase()).filter(Boolean), unusualOnly: true, maxExpirationsPerTicker: 2, maxItems: $json.maxItems }) }}",
         "options": {
-          "timeout": 120000
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
         }
       }
     },
     {
-      "id": "code-1",
-      "name": "Format Summary",
+      "id": "if-has-data",
+      "name": "Has New Records?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-non-empty",
+              "leftValue": "={{ String($json.contractSymbol || $json.ticker || \"\") }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "noop-empty",
+      "name": "No New Records (Exit)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        840,
+        560
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "code-normalize-sheet",
+      "name": "Normalize Ledger Rows",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        700,
-        400
+        1180,
+        200
       ],
       "parameters": {
-        "jsCode": "const items = $input.all().map(i => i.json);\nreturn [{ json: { count: items.length, generatedAt: new Date().toISOString(), sample: items.slice(0, 10), allItems: items } }];"
+        "jsCode": "return $input.all().map(({ json: c }) => ({\n  json: {\n    scannedAt: new Date().toISOString(),\n    ticker: c.ticker || \"\",\n    contractSymbol: c.contractSymbol || \"\",\n    optionType: c.optionType || c.type || \"\",\n    expiration: c.expiration || \"\",\n    strike: c.strike ?? null,\n    volume: c.volume ?? null,\n    openInterest: c.openInterest ?? null,\n    volOiRatio: c.volOiRatio ?? c.volumeToOiRatio ?? null,\n    impliedVolatility: c.impliedVolatility ?? null,\n    delta: c.delta ?? null,\n    gamma: c.gamma ?? null,\n    dealerNetGex: c.dealerNetGex ?? c.netGex ?? null,\n    gammaFlipStrike: c.gammaFlipStrike ?? null,\n  },\n}));"
+      }
+    },
+    {
+      "id": "gsheets-append",
+      "name": "Archive to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1480,
+        200
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Workflow Configuration').item.json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Options UOA"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {}
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "code-score-signals",
+      "name": "Compute Signals & Metrics",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1180,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const minRatio = Number($(\"Workflow Configuration\").first().json.minVolOiRatio ?? 2.5);\nreturn $input.all().map(({ json: c }) => {\n  const ratio = Number(c.volOiRatio ?? c.volumeToOiRatio ?? (c.openInterest > 0 ? c.volume / c.openInterest : 0));\n  return {\n    json: {\n      ticker: c.ticker || \"\",\n      contract: c.contractSymbol || `${c.ticker} ${c.strike}${c.optionType}`,\n      expiration: c.expiration || \"\",\n      strike: c.strike ?? \"\",\n      volume: c.volume ?? 0,\n      openInterest: c.openInterest ?? 0,\n      volOiRatio: Number(ratio.toFixed(2)),\n      gammaFlipStrike: c.gammaFlipStrike ?? null,\n      isHighSignal: ratio >= minRatio,\n    },\n  };\n});"
+      }
+    },
+    {
+      "id": "filter-high-signal",
+      "name": "Filter High-Priority Signals",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        440
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-high-signal",
+              "leftValue": "={{ $json.isHighSignal }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "aggregate-signals",
+      "name": "Aggregate Qualified Signals",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        440
+      ],
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "signals",
+        "include": "allFields",
+        "options": {}
+      }
+    },
+    {
+      "id": "code-build-digest",
+      "name": "Format Daily Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        440
+      ],
+      "parameters": {
+        "jsCode": "const signals = $input.first()?.json?.signals || [];\nconst total = $(\"Fetch Data via Apify\").all().length;\nconst top = [...signals].sort((a, b) => (b.volOiRatio || 0) - (a.volOiRatio || 0)).slice(0, 10);\nconst lines = [\n  `*US Options UOA & Net GEX Scanner* (${new Date().toISOString().slice(0, 10)})`,\n  `Unusual contracts archived: *${total}* | High-ratio sweeps: *${signals.length}*`,\n  \"\",\n  ...top.map((s, i) => `${i + 1}. *${s.ticker}* ${s.contract} (exp ${s.expiration}) — Vol: ${s.volume} / OI: ${s.openInterest} (*${s.volOiRatio}x*) | Gamma Flip: ${s.gammaFlipStrike ?? \"n/a\"}`),\n];\nreturn [{ json: { total, signalCount: signals.length, slackText: lines.join(\"\\n\") } }];"
+      }
+    },
+    {
+      "id": "slack-alert",
+      "name": "Send Digest to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        440
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Workflow Configuration').first().json.slackChannel }}"
+        },
+        "text": "={{ $json.slackText }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
       }
     }
   ],
@@ -77,18 +363,118 @@
       "main": [
         [
           {
-            "node": "Run Apify Actor",
+            "node": "Workflow Configuration",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Run Apify Actor": {
+    "Manual Test Trigger": {
       "main": [
         [
           {
-            "node": "Format Summary",
+            "node": "Workflow Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Workflow Configuration": {
+      "main": [
+        [
+          {
+            "node": "Fetch Data via Apify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Data via Apify": {
+      "main": [
+        [
+          {
+            "node": "Has New Records?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has New Records?": {
+      "main": [
+        [
+          {
+            "node": "Normalize Ledger Rows",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Compute Signals & Metrics",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No New Records (Exit)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Ledger Rows": {
+      "main": [
+        [
+          {
+            "node": "Archive to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Signals & Metrics": {
+      "main": [
+        [
+          {
+            "node": "Filter High-Priority Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter High-Priority Signals": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Qualified Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate Qualified Signals": {
+      "main": [
+        [
+          {
+            "node": "Format Daily Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Daily Digest": {
+      "main": [
+        [
+          {
+            "node": "Send Digest to Slack",
             "type": "main",
             "index": 0
           }
